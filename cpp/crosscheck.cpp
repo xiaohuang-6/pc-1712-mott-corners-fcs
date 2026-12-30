@@ -264,6 +264,40 @@ double check_t3(const GLRule& gl) {
     double factor = 1.0 + 2.0 * gL * std::log(1.0 / q0);
     double r_sq = ratio_bare * factor * factor;
 
+    // Instantaneous Coulomb (v << c_light): 1-loop RG flow with Gamma = 5*alpha_0/(6*pi) = 0.2
+    const double G_inst = 0.2;
+    auto solve_Q = [G_inst](double q, double w) {
+        double Q = std::sqrt(q * q + w * w);
+        for (int it = 0; it < 60; ++it) {
+            double B = 0.5 * std::log1p(1.0 / (Q * Q));
+            double v = std::pow(1.0 + G_inst * B, 0.8);
+            double Qnew = std::sqrt(q * q + (w / v) * (w / v));
+            if (std::abs(Qnew - Q) < 1e-14 * std::max(Q, 1e-30)) return Qnew;
+            Q = Qnew;
+        }
+        return Q;
+    };
+    auto F_inst = [&](double q) {
+        auto fu = [&](double u) {
+            double w = q * std::sinh(u);
+            double Q = solve_Q(q, w);
+            double B = 0.5 * std::log1p(1.0 / (Q * Q));
+            return q * std::cosh(u) * (1.0 - std::pow(1.0 + G_inst * B, -0.2));
+        };
+        double u1 = std::asinh(10.0 / q);
+        double i1 = gl_integrate(gl, 0.0, u1, 24, fu);
+        auto fv = [&](double v) {
+            double w = 1.0 / v;
+            double Q = solve_Q(q, w);
+            double B = 0.5 * std::log1p(1.0 / (Q * Q));
+            return (1.0 - std::pow(1.0 + G_inst * B, -0.2)) / (v * v);
+        };
+        double i2 = gl_integrate(gl, 1e-7, 0.1, 16, fv);
+        return (i1 + i2) / kPi;
+    };
+    double ratio_inst = (F_inst(q0) - F_inst(2.0 * q0)) / (0.5 * q0 * (G_inst / 5.0));
+    double r_inst_25 = ratio_inst * std::pow(1.0 + G_inst * std::log(1.0 / q0), 0.4);
+
     // Finite-T Phi_T(x) = x^4 cosh^2(x) / sinh^4(x) corner saturation constant
     auto phi_T = [](double x) {
         if (x < 1e-6) return 1.0 + x * x / 3.0;
@@ -274,7 +308,8 @@ double check_t3(const GLRule& gl) {
     };
     double sat = gl_integrate(gl, 0.0, 1.0, 16, [&](double x) { return (phi_T(x) - 1.0) / x; })
                + gl_integrate(gl, 1.0, 25.0, 24, [&](double x) { return phi_T(x) / x; });
-    std::cout << std::setprecision(15) << "T3_coul_q1e3_times_1pgT2=" << r_sq
+    std::cout << std::setprecision(15) << "T3_inst_q1e3_times_1pGT_p25=" << r_inst_25
+              << " T3_lorentz_q1e3_times_1pgT2=" << r_sq
               << " T3_thermal_sat=" << sat << "\n";
     return std::abs(r_sq - 1.0);
 }

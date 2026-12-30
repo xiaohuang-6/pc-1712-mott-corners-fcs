@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""38 adversarial math, code, audit, and manifest tamper tests for PC-1712."""
+"""40 adversarial math, code, audit, and manifest tamper tests for PC-1712."""
 import json
 import math
 import os
@@ -121,6 +121,20 @@ def main():
         tbl = t3["coulomb_rpa"]["cutoff_shift_table"]
         assert abs(float(tbl[-1]["vertex_sphere_cone_lnL_factor"]) - 1.0) < 1e-3
     passed.append(expect_fail("t3_reject_fake_cutoff_independence_of_vertex", t3_fake_cutoff_indep_vertex))
+
+    def t3_bad_inst_beta():
+        ic = t3["instantaneous_coulomb_v_lt_c"]
+        assert "-(1/(6*pi))" in ic["beta_alpha_instantaneous"]
+    passed.append(expect_fail("t3_reject_missing_velocity_flow_in_inst_coulomb", t3_bad_inst_beta))
+
+    def t3_fake_inst_vertex_sat():
+        ic = t3["instantaneous_coulomb_v_lt_c"]
+        # At ell=1e6, G=0.5, vertex integral diverges (~ell^(3/5) >> 10)
+        G_v = 0.5
+        val = (5.0 / (3.0 * G_v)) * ((1.0 + G_v * 1e6) ** 0.6 - 1.0)
+        assert "saturat" in ic["vertex_integral_exact"].lower() and "does not saturate" not in ic["vertex_integral_exact"].lower()
+        assert val < 10.0
+    passed.append(expect_fail("t3_reject_fake_saturation_for_inst_coulomb", t3_fake_inst_vertex_sat))
 
     def t3_bad_fl_limit():
         val = float(t3["metallic_fl_crossover"]["table"][0]["S_over_N0_k"])

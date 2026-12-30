@@ -89,6 +89,7 @@
     ],
     "structure_factor_asymptotic": "S_e^{Coul}(q) ~ -(|q|^3 / (48*pi^2)) / [1 + (alpha_b/(6*pi))*ln(Lambda/|q|)]^2",
     "two_loop_cone_lnln_shift": "0",
+    "validity_regime": "Lorentz-invariant scalar QED (v = c_light) ONLY, or asymptotically above L_rel = a * exp(ell_rel)",
     "vertex_saturation_Var_eQ": "+(6 * eps_0 * c / pi^2) * D_3 / (1 + c_0)  [leading weak-coupling 1-loop RPA term; e^2- & cutoff-dependent at O(alpha_b), NOT strictly universal]"
   },
   "finite_temperature_crossover": {
@@ -135,6 +136,51 @@
     ],
     "thermal_cone_c1_const": "-0.937448752104390566600324661174",
     "thermal_corner_sat_const": "1.74121460435318516661597029263"
+  },
+  "instantaneous_coulomb_v_lt_c": {
+    "Gamma_def": "Gamma = 5 * alpha_0 / (6 * pi)",
+    "beta_alpha_instantaneous": "-(5/(6*pi)) * alpha^2  [d alpha / d ln(1/Q)]",
+    "beta_ln_eps": "+alpha/(6*pi)",
+    "beta_ln_v_general_v_over_c": "(2*alpha/(3*pi)) * (c - v)*(c + 2*v) / (c*(c + v))",
+    "beta_ln_v_instantaneous": "+(2*alpha)/(3*pi)",
+    "comparison_reference": "Throckmorton, Hofmann, Barnes, Das Sarma, arXiv:1505.05154, Eqs. (4)-(5) (3D Dirac analogue)",
+    "cone_integral_exact": "(25/(24*Gamma^2))*(1 + Gamma*ell)^(8/5) - (5/(3*Gamma^2))*(1 + Gamma*ell) + 5/(8*Gamma^2)  [ell^(8/5); NO ln L or ln ln L!]",
+    "freq_integral_checks_G0p2": [
+      {
+        "ln_inv_q": "6.907755279",
+        "q": "1e-3",
+        "ratio_bare": "0.734427474167",
+        "ratio_times_1pGT_pow2_5": "1.03918501009",
+        "ratio_times_1pGT_sq": "4.16551504837"
+      },
+      {
+        "ln_inv_q": "13.81551056",
+        "q": "1e-6",
+        "ratio_bare": "0.603138792692",
+        "ratio_times_1pGT_pow2_5": "1.02479185157",
+        "ratio_times_1pGT_sq": "8.5410107485"
+      },
+      {
+        "ln_inv_q": "23.02585093",
+        "q": "1e-10",
+        "ratio_bare": "0.509967321552",
+        "ratio_times_1pGT_pow2_5": "1.01619690755",
+        "ratio_times_1pGT_sq": "16.0221190458"
+      },
+      {
+        "ln_inv_q": "34.53877639",
+        "q": "1e-15",
+        "ratio_bare": "0.442243580546",
+        "ratio_times_1pGT_pow2_5": "1.01130656347",
+        "ratio_times_1pGT_sq": "27.6546380734"
+      }
+    ],
+    "relativistic_crossover_ell": "ell_rel = (1/Gamma) * [(c_light / v_0)^(5/4) - 1]",
+    "running_alpha": "alpha_0 / (1 + Gamma * t)",
+    "running_eps": "eps_0 * (1 + Gamma * t)^(1/5)",
+    "running_v": "v_0 * (1 + Gamma * t)^(4/5)",
+    "structure_factor_asymptotic": "S_e^{inst}(q) ~ -(|q|^3 / (48*pi^2)) / [1 + Gamma*ln(Lambda/|q|)]^(2/5)",
+    "vertex_integral_exact": "(5/(3*Gamma)) * [(1 + Gamma*ell)^(3/5) - 1]  [DIVERGES as ell^(3/5); does NOT saturate!]"
   },
   "metallic_fl_crossover": {
     "Ioffe_Larkin_limit_large_rho_s": "N_0 / 4 (Widom Fermi-surface limit)",

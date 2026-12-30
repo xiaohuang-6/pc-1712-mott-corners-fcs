@@ -215,6 +215,18 @@ def main():
         "Exact match to universal log coefficient +1 (power-law coefficients depend on regulator A7).",
     )
 
+    # AUD-16: Throckmorton et al. (1505.05154) Eqs. (4)-(5) 3D Dirac N=1 vs scalar boson Coulomb flow
+    # Dirac N=1: d ln v_F / d ln(1/Q) = 2 alpha/(3 pi), d ln eps / d ln(1/Q) = 2 alpha/(3 pi), total = 4/3 (alpha/pi).
+    # Complex scalar: d ln v / d ln(1/Q) = 2 alpha/(3 pi), d ln eps / d ln(1/Q) = 1/6 (alpha/pi), total = 5/6 (alpha/pi).
+    dirac_n1_coeff = 2.0 * (1.0 + 1.0) / 3.0
+    dirac_n1_printed = 4.0 / 3.0
+    add_check(
+        "AUD-16", "arXiv:1505.05154", "Sec. I, Eqs. (4)-(5), p. 3",
+        "d ln v_F / d ln mu = -2 alpha/(3 pi), d alpha / d ln mu = 2(N+1)/(3 pi) alpha^2 [4/3 at N=1]",
+        dirac_n1_coeff, dirac_n1_printed, 1e-12,
+        "Exact match for 3D Dirac analogue; 1 complex scalar has 1/4 the screening (1/6 vs 2/3) giving total 5/(6 pi) alpha^2.",
+    )
+
     manual_reading = [
         {"id": "MAN-01", "source": "arXiv:2404.04331 (PRX 15, 031035; DOI 10.1103/dflw-rksw)", "note": "Card source 1: Summary & discussion poses PC-1712 (3D Mott transition, Wilson surface, corners, cones, trihedral vertices)."},
         {"id": "MAN-02", "source": "arXiv:2605.13971v1", "note": "Card source 2: Parallelotope formula Eqs. (9)-(12), wedge quantum metric Eq. (16), capped wedge Eq. (E13), QMC on 3D O(3) CD/DC models; cites Tam et al. arXiv:2605.13951 as Ref. [79]."},
@@ -228,6 +240,7 @@ def main():
         {"id": "MAN-10", "source": "arXiv:1809.08252 (PRB 99, 075133)", "note": "Herviou, Le Hur, Mora: visually inspected p. 12 (Eqs. (77)-(81)) and pp. 17-18 (App. D3, Eqs. (D16)-(D18))."},
         {"id": "MAN-11", "source": "OpenRSI Physics Commons #9781 (accepted 2026-12-27)", "note": "Qingyun Qian: longitudinal gauge screening of C_J=1/(4 pi^4), trihedral Eq. (3), regular tetrahedron 1/2+5 sqrt(3) pi/12, smooth conical tip -(C pi/64)(oint kg^2 dt) ell^2. Credited explicitly; zero overlap in our Theorems 1-5."},
         {"id": "MAN-12", "source": "Crossref DOI 10.1103/dflw-rksw", "note": "Verified Phys. Rev. X 15, 031035 (Aug 2025), Xiao-Chuan Wu, Bipartite Fluctuations of Critical Fermi Surfaces."},
+        {"id": "MAN-13", "source": "arXiv:1505.05154 (PRB 92, 115101)", "note": "Throckmorton, Hofmann, Barnes, Das Sarma (2015): visually inspected pp. 2-3 (Eqs. (3)-(5)), 3D Dirac velocity+screening Coulomb RG analogue."},
     ]
 
     n_flagged = sum(1 for c in checks if c["flagged"])

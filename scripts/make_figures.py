@@ -97,18 +97,21 @@ def main():
     # Panel (b): Marginal RG & Coulomb screening of circular cone (alpha = pi/4) vs ell = ln(L/a)
     ell = np.linspace(2.0, 40.0, 200)
     gam = 0.1
+    Gam = 0.5  # 5 * gam for instantaneous Coulomb (v << c)
     t0 = 2.0
     c2 = 0.03
     f_free = 0.5 * ell**2
     f_rg = 0.5 * ell**2 - c2 * ell / t0 + c2 * np.log((ell + t0) / t0)
+    f_inst = (25.0 / (24.0 * Gam * Gam)) * (1.0 + Gam * ell) ** 1.6 - (5.0 / (3.0 * Gam * Gam)) * (1.0 + Gam * ell) + 5.0 / (8.0 * Gam * Gam)
     f_coul = ell / gam - np.log(1.0 + gam * ell) / (gam * gam)
     ax2.plot(ell, f_free / (0.5 * ell**2), color="#718096", linestyle=":", linewidth=1.4, label="Gaussian XY (short-range)")
     ax2.plot(ell, f_rg / (0.5 * ell**2), color="#2f855a", linewidth=2.0, label=r"$O(2)$ 2-loop RG ($c_2=3/100$, $\ln\ell$ subleading)")
-    ax2.plot(ell, f_coul / (0.5 * ell**2), color="#c53030", linewidth=2.0, label=r"3D Coulomb RPA ($\gamma=0.1$: $\ell^2 \to \ell$)")
+    ax2.plot(ell, f_inst / (0.5 * ell**2), color="#d69e2e", linewidth=2.0, linestyle="--", label=r"Inst. Coulomb ($v\ll c$, $\Gamma=0.5$: $\ell^2 \to \ell^{8/5}$)")
+    ax2.plot(ell, f_coul / (0.5 * ell**2), color="#c53030", linewidth=2.0, label=r"Scalar QED ($v=c$, $\gamma=0.1$: $\ell^2 \to \ell$)")
     ax2.set_xlabel(r"$\ell = \ln(L/a)$")
     ax2.set_ylabel(r"Cone scaling ratio $I_{\mathrm{cone}}(\ell) / (\ell^2/2)$")
-    ax2.set_title(r"(b) Marginal Screening: Short-Range $O(2)$ vs. 3D Coulomb")
-    ax2.legend(fontsize=8.2, frameon=True)
+    ax2.set_title(r"(b) Marginal Screening: $O(2)$, Inst. Coulomb ($v\ll c$), QED ($v=c$)")
+    ax2.legend(fontsize=7.6, frameon=True, loc="lower left")
     ax2.grid(True, linestyle=":", alpha=0.5)
     fig.tight_layout()
     fig.savefig(FIG / "fig2_wilson_and_rg.png", dpi=160)

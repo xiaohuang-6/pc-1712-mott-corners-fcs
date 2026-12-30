@@ -11,6 +11,7 @@ This work is a **partial result** advancing **PC-1712** (`PC-001712`, *Universal
 - **Estienne, Stéphan, and Witczak-Krempa** ([arXiv:2102.06223](https://arxiv.org/abs/2102.06223)): universal 3D CFT circular-cone angle law $\cos^2(\theta/2)/\sin(\theta/2)\,(\ln|\partial A|)^2$.
 - **Podolsky, Paramekanti, Kim, and Senthil** ([arXiv:0811.2218v2](https://arxiv.org/abs/0811.2218)): 3D slave-rotor Mott transition action (Eq. (1)), $z=1$ critical rotor, $z=3$ Landau-damped transverse gauge field, and $T^* \sim |U - U_c|^{1/2}$, $T^{**} \sim |U - U_c|^{3/2}$ crossovers.
 - **Belin, Hung, Maloney, Matsuura, Myers, and Sierens** ([arXiv:1310.4180v2](https://arxiv.org/abs/1310.4180)): charged Rényi entropies on $S^1_{2\pi n}\times H^3$ (App. A.1.2, Eqs. (A.21)–(A.25)).
+- **Throckmorton, Hofmann, Barnes, and Das Sarma** ([arXiv:1505.05154](https://arxiv.org/abs/1505.05154)): 3D Dirac semimetal Coulomb RG flow (Eqs. (4)–(5)), serving as the fermionic analogue of our boson velocity + screening flow in Theorem 3, Section 3.1.
 
 We do **not** claim to prove that a specific microscopic Hamiltonian (such as a hyper-kagome Hubbard model) flows to this continuous fixed point, nor do we compute the non-Gaussian 4th cumulant for an interacting $O(2)$ theory beyond the Gaussian sector or for arbitrary sharp polyhedral cones in closed form.
 
@@ -85,15 +86,35 @@ matches $\eta/(1+\eta)$ to all 24 printed digits across $\eta \in [0.1, 10]$ (wi
 
 Script: `scripts/prove_theorem_3.py` $\to$ `data/results_t3.json`. Independent cross-check: `cpp/crosscheck.cpp`.
 
-### 3.1 Unscreened 3D Coulomb screening: leading weak-coupling saturation and cutoff-independent cone $\ln\ln$ term
+### 3.1 Unscreened 3D Coulomb interaction: instantaneous Coulomb ($v < c_{\mathrm{light}}$) vs. Lorentz-invariant scalar QED ($v = c_{\mathrm{light}}$)
 
-Because spinons are electrically neutral, the physical 3D Coulomb interaction $V(q) = e^2/(\varepsilon_0 q^2)$ (Heaviside–Lorentz; $\alpha_b = e^2/(4\pi\varepsilon_0 c)$) couples only to the charged rotor. Using $X_b(q,\omega) = \frac{q^2}{48\pi^2 c}\ln\frac{\Lambda^2}{q^2 + \omega^2/c^2}$ gives
-$$V(q) X_b(q,\omega) = \frac{\alpha_b}{6\pi}\ln\!\frac{\Lambda}{\sqrt{q^2 + \omega^2/c^2}},$$
-reproducing the 1-loop scalar-QED running $\alpha_{\mathrm{eff}}(Q) = \alpha_b/[1 + \gamma\ln(\Lambda/Q)]$ with $\gamma = \alpha_b/(6\pi)$. Because $\frac{d}{dB}[B/(1 + g_L B)] = (1 + g_L B)^{-2}$, the equal-time electric structure factor acquires a **squared** logarithmic suppression (not linear!):
-$$S_e^{\mathrm{Coul}}(q) \sim -\frac{|q|^3}{48\pi^2\,\bigl[1 + \gamma\ln(\Lambda/|q|)\bigr]^2}.$$
-Verified via 80-dps `mpmath` frequency integration of $[F(q) - F(2q)]/q$ (at $g_L = 0.05$, multiplying by $(1 + \gamma\ln(1/q))^2$ converges `1.1512 -> 1.1036 -> 1.0717 -> 1.0518 -> 1.0406` toward $1$, whereas the naive linear power fails badly). Including the neutral spinon Schur complement preserves the exact Coulomb-screened $|q|^3$ asymptote (`ratio_with_spinon_over_bare_coul = 0.9999998566706955` at $q = 10^{-6}$).
+Because spinons are electrically neutral, the physical 3D Coulomb interaction $V(q) = e^2/(\varepsilon_0 q^2)$ (Heaviside–Lorentz units) couples only to the charged rotor. **Crucially, the asymptotic scaling depends qualitatively on whether the boson velocity $v$ lies below the speed of light $c_{\mathrm{light}}$** (the condensed-matter regime with instantaneous Coulomb interaction) **or equals $c_{\mathrm{light}}$** (Lorentz-invariant scalar QED):
 
-Integrating $r^{-1}[1 + c_0 + \gamma\ln(r/a)]^{-2}$ — where rescaling the UV cutoff $\Lambda \to s\Lambda$ introduces the explicitly $e^2$-dependent shift $c_0 = \gamma\ln s = \frac{e^2}{24\pi^2\varepsilon_0 c}\ln s$ — reveals a sharp distinction between cutoff-dependent leading weak-coupling terms and the cutoff-independent cone double-log term:
+#### (A) Instantaneous Coulomb ($v < c_{\mathrm{light}}$; condensed-matter 3D Mott transition)
+
+With $\alpha = e^2/(4\pi\varepsilon_0 v)$, one-loop Coulomb exchange renormalizes the boson velocity at the **same order** as dielectric screening (the exact bosonic analogue of 3D Dirac semimetals, [Throckmorton et al., `arXiv:1505.05154`, Eqs. (4)–(5)](https://arxiv.org/abs/1505.05154)). From the Euclidean action $S = \int d\tau\,d^3x\,[|(\partial_\tau + ie\varphi)\phi|^2 + v^2|\nabla\phi|^2 + \frac{\varepsilon_0}{2}|\nabla\varphi|^2]$, the 1-loop self-energy gives $\Sigma_{\mathrm{Coul}}(\omega, 0) = +\frac{\alpha}{\pi}\omega^2\ln(\Lambda/Q)$ and $\Sigma_{\mathrm{Coul}}(0, k) = -\frac{\alpha}{3\pi}v^2 k^2\ln(\Lambda/Q)$ (SymPy-verified $S^2$ angular average $\langle \frac{1}{2}(1 - (\hat{q}\cdot\hat{k})^2)\rangle = 1/3$). Together with 1-loop vacuum polarization $\Pi_{00}(q,0) = \frac{q^2}{24\pi^2 v}\ln(\Lambda/q)$ (1/4 of a 4-component Dirac fermion):
+$$\frac{d\ln v}{d\ln(1/Q)} = +\frac{2\alpha}{3\pi}, \qquad \frac{d\ln\varepsilon}{d\ln(1/Q)} = +\frac{\alpha}{6\pi}, \qquad \frac{d\alpha}{d\ln(1/Q)} = -\frac{5}{6\pi}\alpha^2.$$
+(Including transverse photon exchange yields $\Sigma_{\mathrm{trans}}(0, k) = +\frac{8\alpha}{3\pi}\frac{v^2}{c_{\mathrm{light}}(v + c_{\mathrm{light}})} v^2 k^2\ln(\Lambda/Q)$ and hence $\frac{d\ln v}{d\ln(1/Q)} = \frac{2\alpha}{3\pi}\frac{(c_{\mathrm{light}}-v)(c_{\mathrm{light}}+2v)}{c_{\mathrm{light}}(c_{\mathrm{light}}+v)}$, which vanishes identically at $v = c_{\mathrm{light}}$, restoring exact 4D $O(4)$ Lorentz invariance!)
+
+With $t = \ln(\Lambda/Q)$ and $\Gamma \equiv \frac{5\alpha_0}{6\pi}$, the exact 1-loop RG solution is
+$$\alpha(t) = \frac{\alpha_0}{1 + \Gamma t}, \qquad v(t) = v_0(1 + \Gamma t)^{4/5}, \qquad \varepsilon(t) = \varepsilon_0(1 + \Gamma t)^{1/5},$$
+so $\varepsilon(t) v(t) = \varepsilon_0 v_0(1 + \Gamma t)$. Substituting into $\chi(\omega, q) = \frac{\varepsilon_0 q^2}{e^2}[1 - \varepsilon_0/\varepsilon(\omega, q)]$ with $Q^2 = q^2 + \omega^2/v(Q)^2$ yields the 1-loop RG-improved equal-time electric structure factor (notice $d\omega \propto v(q)\,q \propto (1+\Gamma t)^{4/5}$ times $\frac{d}{dt}(1+\Gamma t)^{-1/5} \propto (1+\Gamma t)^{-6/5}$ gives exponent $-2/5$, **not** $-2$!):
+$$S_e^{\mathrm{inst}}(q) \sim -\frac{|q|^3}{48\pi^2\,\bigl[1 + \Gamma\ln(\Lambda/|q|)\bigr]^{2/5}}.$$
+(Verified numerically in `scripts/prove_theorem_3.py` via exact fixed-point solution of $Q^2 = q^2 + \omega^2/v(Q)^2$ at $\Gamma = 0.2$: multiplying the normalized ratio by $(1+\Gamma\ln(1/q))^{2/5}$ converges `1.0392 -> 1.0248 -> 1.0162 -> 1.0113` across $q = 10^{-3}, 10^{-6}, 10^{-10}, 10^{-15}$, whereas $(1+\Gamma\ln(1/q))^2$ diverges `4.17 -> 8.54 -> 16.02 -> 27.65`; ISO C++17 at $q = 10^{-3}$ gives `1.03918501010088`.) Integrating in real space ($t = \ln(r/a)$, $\ell = \ln(L/a)$) shows that in the instantaneous-Coulomb regime ($v(t) \ll c_{\mathrm{light}}$), the Lorentz-invariant saturation and cone $\ln^2\to\ln$ claims **do not hold**:
+- **Polyhedral vertex ($D_3$) and smooth sphere ($-\pi^2/3$):** **do not saturate** — they diverge sub-logarithmically as
+  $$\int_0^\ell \frac{dt}{(1 + \Gamma t)^{2/5}} = \frac{5}{3\Gamma}\Bigl[(1 + \Gamma\ell)^{3/5} - 1\Bigr] \sim \frac{5}{3}\Gamma^{-2/5}\,\bigl[\ln(L/a)\bigr]^{3/5}$$
+  (explicitly $e$- and UV-cutoff-dependent; higher-loop and short-distance corrections remain undetermined).
+- **Circular cone:** grows as **$\ell^{8/5}$** (neither $\ln L$ nor $\ln\ln L$):
+  $$\int_0^\ell \frac{(\ell - t)\,dt}{(1 + \Gamma t)^{2/5}} = \frac{25}{24\Gamma^2}(1 + \Gamma\ell)^{8/5} - \frac{5}{3\Gamma^2}(1 + \Gamma\ell) + \frac{5}{8\Gamma^2} \sim \frac{25}{24}\Gamma^{-2/5}\,\bigl[\ln(L/a)\bigr]^{8/5}.$$
+- **Relativistic crossover:** $v(t)$ reaches $c_{\mathrm{light}}$ only at $\ell_{\mathrm{rel}} = \Gamma^{-1}[(c_{\mathrm{light}}/v_0)^{5/4} - 1]$, above which magnetic/retarded exchange arrests velocity flow and Case (B) takes over.
+
+#### (B) Lorentz-invariant scalar QED ($v = c_{\mathrm{light}}$ only, or $L \gg L_{\mathrm{rel}} = a e^{\ell_{\mathrm{rel}}}$)
+
+**Only** when the boson and photon velocities are equal ($v = c_{\mathrm{light}} \equiv c$, so $dv/dt = 0$ identically), the interaction reduces to $V(q) X_b(q,\omega) = \frac{\alpha_b}{6\pi}\ln\frac{\Lambda}{\sqrt{q^2 + \omega^2/c^2}}$ with $\alpha_b = e^2/(4\pi\varepsilon_0 c)$ and $\gamma = \alpha_b/(6\pi)$. Because $\frac{d}{dB}[B/(1 + g_L B)] = (1 + g_L B)^{-2}$, the equal-time electric structure factor acquires a **squared** logarithmic suppression:
+$$S_e^{\mathrm{Lorentz}}(q) \sim -\frac{|q|^3}{48\pi^2\,\bigl[1 + \gamma\ln(\Lambda/|q|)\bigr]^2}.$$
+Verified via 80-dps `mpmath` frequency integration of $[F(q) - F(2q)]/q$ (at $g_L = 0.05$, multiplying by $(1 + \gamma\ln(1/q))^2$ converges `1.1512 -> 1.1036 -> 1.0717 -> 1.0518 -> 1.0406` toward $1$, whereas the naive linear power fails). Including the neutral spinon Schur complement preserves this asymptote (`ratio_with_spinon_over_bare_coul = 0.9999998566706955` at $q = 10^{-6}$).
+
+Integrating $r^{-1}[1 + c_0 + \gamma\ln(r/a)]^{-2}$ — where rescaling the UV cutoff $\Lambda \to s\Lambda$ introduces the explicitly $e^2$-dependent shift $c_0 = \gamma\ln s = \frac{e^2}{24\pi^2\varepsilon_0 c}\ln s$ — gives, **exclusively for Lorentz-invariant scalar QED ($v = c_{\mathrm{light}}$)**:
 - **Any polyhedral vertex ($D_3$):** saturates to a finite constant (no $\ln(L/a)$ divergence), whose **leading weak-coupling ($\alpha_b \ll 1$) 1-loop RPA expression** is
   $$\operatorname{Var}(e Q_A)\big|_{\mathrm{vertex}} \longrightarrow \frac{6\varepsilon_0 c}{\pi^2} D_3\cdot\frac{1}{1 + \frac{e^2}{24\pi^2\varepsilon_0 c}\ln s} = \frac{6\varepsilon_0 c}{\pi^2} D_3\left[1 - \frac{e^2}{24\pi^2\varepsilon_0 c}\ln s + O(e^4)\right],$$
   which is **not** strictly universal or exactly charge-independent because it acquires $e^2$- and cutoff-dependent shifts under $\Lambda \to s\Lambda$ (plus undetermined finite-$\alpha_b$, higher-loop, and short-distance corrections).
@@ -164,4 +185,4 @@ Directly resolving the wedge discrepancy flagged on the `PC-1712` check report:
 
 ## Primary-source audit summary (`data/audit_report.json`)
 
-Generated dynamically by `scripts/audit_literature.py` (zero hardcoded booleans): `15` `checked_by_calculation` entries (`7` flagged, surfacing genuine discrepancies in `2510.25840v2` SM Eq. (B3), `2510.25840v2` SM Eq. (C13), `1809.08252` Eqs. (77), (78), (79), (81), and `0811.2218v2` 2D-vs-3D Lindhard slope) plus `12` `manual_reading_only` entries spanning all fetched open primary PDFs, Crossref DOI `10.1103/dflw-rksw`, and accepted Physics Commons submission `#9781`.
+Generated dynamically by `scripts/audit_literature.py` (zero hardcoded booleans): `16` `checked_by_calculation` entries (`7` flagged, surfacing genuine discrepancies in `2510.25840v2` SM Eq. (B3), `2510.25840v2` SM Eq. (C13), `1809.08252` Eqs. (77), (78), (79), (81), and `0811.2218v2` 2D-vs-3D Lindhard slope) plus `13` `manual_reading_only` entries spanning all fetched open primary PDFs (including `arXiv:1505.05154`), Crossref DOI `10.1103/dflw-rksw`, and accepted Physics Commons submission `#9781`.

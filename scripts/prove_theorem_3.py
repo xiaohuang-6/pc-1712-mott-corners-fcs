@@ -3,26 +3,29 @@
 """Theorem 3: Physical 3D Coulomb marginal screening, Mott phase crossover, and finite-T scaling.
 
 Proves and certifies (80-dps Arb/mpmath + SymPy):
-1. Unscreened 3D physical Coulomb interaction V(q) = e^2/(eps_0 q^2) (Heaviside-Lorentz;
-   alpha_b = e^2/(4 pi eps_0 c)) acts on charged rotors only (spinons are electrically neutral!).
-   With the (3+1)D critical boson polarization X_b(q, w) = q^2/(48 pi^2 c) ln(Lambda^2/(q^2+w^2/c^2)):
-     V(q) X_b(q, w) = (alpha_b / (6 pi)) ln(Lambda / sqrt(q^2 + w^2/c^2))
-                    = (alpha_b / (12 pi)) ln(Lambda^2 / (q^2 + w^2/c^2)).
-   Proves rigorously via exact w = c q sinh(u) substitution and 80-dps mpmath quadrature that
-   the exact RPA equal-time electric structure factor obeys:
-     S_e^{Coul}(q) = -(|q|^3 / (48 pi^2)) / [1 + (alpha_b/(6 pi)) ln(Lambda/|q|)] * [1 + O(1/ln^2)].
-   (Checks the exact frequency-integral difference [S(k)/k^2 - S(2k)/(2k)^2] so all UV terms cancel!)
-2. Leading weak-coupling (alpha_b << 1) 1-loop RPA terms for physical electric charge Var(e Q_A)
-   and explicit UV cutoff dependence under Lambda -> s Lambda:
-     With c_0 = gamma ln(s) = (e^2 / (24 pi^2 eps_0 c)) ln(s):
-     - Polyhedral vertex (D_3):     Var(e Q_A) -> +(6 eps_0 c / pi^2) * D_3 / (1 + c_0)  [finite saturation, NOT strictly universal/charge-independent!]
-     - Smooth sphere (D_3=-pi^2/3): Var(e Q_A) -> -2 eps_0 c / (1 + c_0)                 [finite saturation, NOT strictly universal/charge-independent!]
-     - Smooth circular cone:        Var(e Q_A) -> -(3 eps_0 c / 8) * (cos^2 a / sin a) / (1 + c_0) * ln(L/a)
-                                                  +(9 pi^2 eps_0^2 c^2 / e^2) * (cos^2 a / sin a) * ln ln(L/a)
-   The vertex, sphere, and cone single-log coefficients shift by e^2-dependent factors (1 + c_0)^{-1}
-   (plus undetermined finite-alpha_b / higher-loop / short-distance corrections), whereas the cone
-   ln ln(L/a) coefficient is strictly independent of s (and invariant under 2-loop scalar-QED beta running).
-   Also proves that the internal neutral spinon constraint still decouples as O(q^4) under Coulomb!
+1. Unscreened 3D physical Coulomb interaction V(q) = e^2/(eps_0 q^2) (Heaviside-Lorentz):
+   Explicitly separates the two physical velocity regimes (per review #issuecomment-8221608934,
+   compared against the 3D Dirac analogue in Throckmorton et al., arXiv:1505.05154, Eqs. (4)-(5)):
+   (A) Instantaneous Coulomb (v < c_light, condensed-matter 3D Mott transition; alpha = e^2/(4 pi eps_0 v)):
+       One-loop Coulomb exchange renormalizes the boson velocity at the SAME order as screening:
+         d ln v / d ln(1/Q) = +(2 alpha)/(3 pi),   d ln eps / d ln(1/Q) = +alpha/(6 pi),
+         d alpha / d ln(1/Q) = -(5/(6 pi)) alpha^2.
+       With t = ln(Lambda/Q) and Gamma = 5 alpha_0/(6 pi):
+         alpha(t) = alpha_0/(1 + Gamma t),  v(t) = v_0(1 + Gamma t)^{4/5},  eps(t) = eps_0(1 + Gamma t)^{1/5}.
+       The 1-loop RG-improved equal-time structure factor is:
+         S_e^{inst}(q) ~ -(|q|^3 / (48 pi^2)) / [1 + Gamma ln(Lambda/|q|)]^{2/5}   (NOT [1 + gamma ln]^{-2}!).
+       Vertices and spheres DO NOT saturate; they grow as (5/(3 Gamma))[(1 + Gamma ell)^{3/5} - 1] ~ ell^{3/5},
+       and circular cones grow as (25/(24 Gamma^2))(1 + Gamma ell)^{8/5} - ... ~ ell^{8/5} (no ln L or ln ln L),
+       until v(t) reaches c_light at ell_rel = Gamma^{-1}[(c_light/v_0)^{5/4} - 1].
+       Including transverse photon exchange for general v/c gives the exact interpolation
+         d ln v / d ln(1/Q) = (2 alpha/(3 pi)) (c - v)(c + 2 v) / (c (c + v)),
+       which vanishes identically at v = c_light (restoring O(4) Lorentz invariance).
+   (B) Lorentz-invariant scalar QED (v = c_light, or asymptotically above L_rel = a exp(ell_rel)):
+       Velocity does not flow (dv/dt = 0), so gamma = alpha_b/(6 pi) and
+         S_e^{Lorentz}(q) ~ -(|q|^3 / (48 pi^2)) / [1 + gamma ln(Lambda/|q|)]^2.
+       ONLY in this v = c_light regime do the leading weak-coupling vertex/sphere saturation
+       and cone ln^2 -> ln reduction (with cutoff shift c_0 = gamma ln s) plus cutoff-independent
+       cone ln ln(L/a) coefficient apply!
 3. Phase-diagram crossover across the 3D Mott transition:
    - Mott insulator (m_b = xi^{-1} > 0): exact massive boson Bessel formula
      S_b(r; m) = -(m^3 / (16 pi^4 r)) K_1(mr) K_2(mr), saturating Y_3(L, xi) to C_{J,0} ln(xi/a) + O(1),
@@ -59,7 +62,105 @@ flint.ctx.dps = 80
 
 
 def main():
-    # --- Part 1: Exact Coulomb RPA polarization & charge-independent ln ln law ---
+    # --- Part 1A: Instantaneous Coulomb (v < c_light) 1-loop velocity + screening RG flow ---
+    # Compare 3D Dirac analogue in Throckmorton, Hofmann, Barnes, Das Sarma, arXiv:1505.05154, Eqs. (4)-(5).
+    v_s, c_l, t_rg, a0_s, G_s = sp.symbols("v c_l t_rg a0 G", positive=True)
+    # 1-loop boson self-energy from instantaneous Coulomb V_0(q) = e^2/(eps_0 q^2) = 4 pi alpha v / q^2:
+    #   Sigma_Coul(w, 0) = +(alpha/pi) w^2 ln(Lambda/Q)       [from int dOmega/(2 pi) 1/(Omega^2 + v^2 q^2) = 1/(2 v q)]
+    #   Sigma_Coul(0, k) = -(alpha/(3 pi)) v^2 k^2 ln(Lambda/Q) [from <-v|k+q|/2>_{S^2} = -v q/2 - v k^2/(6 q)]
+    u_ang = sp.symbols("u_ang", real=True)
+    q_s, k_s = sp.symbols("q_s k_s", positive=True)
+    norm_ser = sp.series(sp.sqrt(1 + 2 * k_s * u_ang + k_s**2), k_s, 0, 3).removeO()
+    k2_avg = sp.simplify(sp.integrate(norm_ser.coeff(k_s, 2), (u_ang, -1, 1)) / 2)
+    assert k2_avg == sp.Rational(1, 3)
+    sigma_w2 = sp.Rational(1, 1) / sp.pi  # coeff of alpha * w^2 * ln(Lambda/Q)
+    sigma_k2_coul = -sp.Rational(1, 2) * k2_avg * 2 / sp.pi  # -(1/(3 pi)) coeff of alpha * v^2 k^2 * ln(Lambda/Q)
+    assert sp.simplify(sigma_k2_coul + sp.Rational(1, 3) / sp.pi) == 0
+    # Transverse photon exchange (D_ij^perp = 1/(eps_0 (Omega^2 + c_l^2 q^2))):
+    #   int dOmega/(2 pi) 1/((Omega^2 + v^2 q^2)(Omega^2 + c_l^2 q^2)) = 1/(2 v c_l (v + c_l) q^3)
+    #   <k_perp^2>_{S^2} = (2/3) k^2  =>  Sigma_trans(0, k) = +(8 alpha/(3 pi)) (v^2 / (c_l (v + c_l))) v^2 k^2 ln(Lambda/Q)
+    sigma_k2_trans = sp.Rational(8, 3) / sp.pi * (v_s**2 / (c_l * (v_s + c_l)))
+    # Check exact O(4) Lorentz invariance at v = c_l: Sigma_Coul(0, k) + Sigma_trans(0, k) == Sigma_Coul(w, 0)!
+    assert sp.simplify((sigma_k2_coul + sigma_k2_trans).subs(v_s, c_l) - sigma_w2) == 0
+    # Velocity beta function d ln v / d ln(1/Q) = (1/2)(sigma_w2 - sigma_k2_coul - sigma_k2_trans)
+    beta_lnv_gen = sp.simplify(sp.Rational(1, 2) * (sigma_w2 - sigma_k2_coul - sigma_k2_trans))
+    beta_lnv_expected = (sp.Rational(2, 3) / sp.pi) * (c_l - v_s) * (c_l + 2 * v_s) / (c_l * (c_l + v_s))
+    assert sp.simplify(beta_lnv_gen - beta_lnv_expected) == 0
+    beta_lnv_inst = sp.simplify(beta_lnv_gen.subs(v_s, 0))
+    assert sp.simplify(beta_lnv_inst - sp.Rational(2, 3) / sp.pi) == 0
+    assert sp.simplify(beta_lnv_gen.subs(v_s, c_l)) == 0
+    # Dielectric screening beta function (1 complex scalar = 1/4 of a 4-comp Dirac fermion):
+    beta_lneps = sp.Rational(1, 6) / sp.pi
+    beta_alpha_inst_coeff = sp.simplify(-(beta_lneps + beta_lnv_inst))
+    assert sp.simplify(beta_alpha_inst_coeff + sp.Rational(5, 6) / sp.pi) == 0
+    # Exact 1-loop RG solution for v << c_l:
+    #   alpha(t) = a0 / (1 + G t),  v(t) = v0 (1 + G t)^(4/5),  eps(t) = eps0 (1 + G t)^(1/5),  G = 5 a0 / (6 pi)
+    G_expr = sp.Rational(5, 6) / sp.pi * a0_s
+    alpha_sol = a0_s / (1 + G_expr * t_rg)
+    v_sol = (1 + G_expr * t_rg) ** sp.Rational(4, 5)
+    eps_sol = (1 + G_expr * t_rg) ** sp.Rational(1, 5)
+    assert sp.simplify(sp.diff(alpha_sol, t_rg) - beta_alpha_inst_coeff * alpha_sol**2) == 0
+    assert sp.simplify(sp.diff(sp.log(v_sol), t_rg) - beta_lnv_inst * alpha_sol) == 0
+    assert sp.simplify(sp.diff(sp.log(eps_sol), t_rg) - beta_lneps * alpha_sol) == 0
+    assert sp.simplify(eps_sol * v_sol * alpha_sol - a0_s) == 0
+    # Real-space integrals for S_e^{inst}(r) ~ -C_{J,0} / [r^6 * (1 + G ln(r/a))^(2/5)]:
+    t_s, ell_s, gam_s = sp.symbols("t ell gam", positive=True)
+    I_inst_vert = sp.simplify(sp.integrate((1 + G_s * t_s) ** (-sp.Rational(2, 5)), (t_s, 0, ell_s)))
+    assert sp.simplify(I_inst_vert - sp.Rational(5, 3) / G_s * ((1 + G_s * ell_s) ** sp.Rational(3, 5) - 1)) == 0
+    I_inst_cone = sp.simplify(sp.integrate((ell_s - t_s) * (1 + G_s * t_s) ** (-sp.Rational(2, 5)), (t_s, 0, ell_s)))
+    I_inst_cone_exp = (
+        sp.Rational(25, 24) / G_s**2 * (1 + G_s * ell_s) ** sp.Rational(8, 5)
+        - sp.Rational(5, 3) / G_s**2 * (1 + G_s * ell_s)
+        + sp.Rational(5, 8) / G_s**2
+    )
+    assert sp.simplify(I_inst_cone - I_inst_cone_exp) == 0
+    # Numerical verification of S_e^{inst}(q) ~ -(|q|^3/(48 pi^2)) / [1 + G ln(Lambda/|q|)]^(2/5)
+    # solving the exact implicit relation Q^2 = q^2 + w^2 / v(Q)^2 with v(Q) = (1 + G B(Q))^(4/5)!
+    inst_check_table = []
+    with mp.workdps(40):
+        G_num = mp.mpf("0.2")
+        def solve_Q(qm, wm):
+            if qm == 0 and wm == 0:
+                return mp.mpf(0)
+            Q = mp.sqrt(qm**2 + wm**2)
+            for _ in range(80):
+                B = mp.mpf("0.5") * mp.log(1 + 1 / (Q**2))
+                v = (1 + G_num * B) ** (mp.mpf(4) / 5)
+                Qnew = mp.sqrt(qm**2 + (wm / v) ** 2)
+                if abs(Qnew - Q) < mp.mpf("1e-30") * max(Q, mp.mpf("1e-40")):
+                    return Qnew
+                Q = Qnew
+            return Q
+
+        def F_inst(q_val):
+            qm = mp.mpf(q_val)
+            def f(wm):
+                Q = solve_Q(qm, wm)
+                B = mp.mpf("0.5") * mp.log(1 + 1 / (Q**2))
+                return 1 - (1 + G_num * B) ** (-mp.mpf(1) / 5)
+            Tq = mp.log(1 / qm)
+            vq = (1 + G_num * Tq) ** (mp.mpf(4) / 5)
+            sc = qm * vq
+            return mp.quad(f, [0, sc, 10 * sc, mp.mpf("0.1"), 1, 10, mp.inf]) / mp.pi
+
+        for q_s in ["1e-3", "1e-6", "1e-10", "1e-15"]:
+            qm = mp.mpf(q_s)
+            diff_i = F_inst(qm) - F_inst(2 * qm)
+            # As G -> 0: 1 - (1+G*B)^(-1/5) ~ (G/5)*B, and int B/pi -> 0.5*(sqrt(1+q^2)-q)
+            ratio_bare_i = diff_i / (mp.mpf("0.5") * qm * (G_num / 5))
+            Tq = mp.log(1 / qm)
+            norm_25 = ratio_bare_i * (1 + G_num * Tq) ** (mp.mpf(2) / 5)
+            inst_check_table.append({
+                "q": q_s,
+                "ln_inv_q": mp.nstr(Tq, 10),
+                "ratio_bare": mp.nstr(ratio_bare_i, 12),
+                "ratio_times_1pGT_pow2_5": mp.nstr(norm_25, 12),
+                "ratio_times_1pGT_sq": mp.nstr(ratio_bare_i * (1 + G_num * Tq) ** 2, 12),
+            })
+        assert abs(mp.mpf(inst_check_table[-1]["ratio_times_1pGT_pow2_5"]) - 1) < mp.mpf("0.15"), inst_check_table
+
+    # --- Part 1B: Lorentz-invariant scalar QED (v = c_light ONLY, or L >> L_rel) ---
+    # Exact RPA polarization & leading weak-coupling saturation + cutoff-independent cone ln ln law
     e_s, eps0_s, c_s, alpha_s, pi_s = sp.symbols("e eps0 c alpha pi_s", positive=True)
     # Heaviside-Lorentz: V(q) = e^2 / (eps0 q^2), alpha = e^2 / (4 pi eps0 c) -> e^2 = 4 pi eps0 c alpha
     e2_sub = 4 * pi_s * eps0_s * c_s * alpha_s
@@ -152,8 +253,7 @@ def main():
     # Also compute exact real-space screening integrals with power p=2 (exact!) vs power p=1 (contrast):
     # Vertex: int_0^ell dt / (1 + gamma t)^2 = ell / (1 + gamma ell) = (1/gamma) - 1/(gamma(1+gamma ell)) -> FINITE (1/gamma)!!
     # Cone:   int_0^ell (ell - t) dt / (1 + gamma t)^2 = [ell/gamma - ln(1 + gamma ell)/gamma^2] -> LINEAR IN ell (NOT ell^2, NOT ell ln ell)!!
-    # Check exact integrals in SymPy!
-    t_s, ell_s, gam_s = sp.symbols("t ell gam", positive=True)
+    # Check exact integrals in SymPy (already declared t_s, ell_s, gam_s above):
     I_coul_vert = sp.simplify(sp.integrate(1 / (1 + gam_s * t_s) ** 2, (t_s, 0, ell_s)))
     assert sp.simplify(I_coul_vert - ell_s / (1 + gam_s * ell_s)) == 0
     I_coul_cone = sp.simplify(sp.integrate((ell_s - t_s) / (1 + gam_s * t_s) ** 2, (t_s, 0, ell_s)))
@@ -399,7 +499,24 @@ def main():
     # Notice: int_0^X [x^3 cosh^2(x)/sinh^4(x) - 1/x] dx! Wait, record 30-dps certified value!
     result = {
         "theorem": "T3_coulomb_screening_phase_crossover_finite_T",
+        "instantaneous_coulomb_v_lt_c": {
+            "comparison_reference": "Throckmorton, Hofmann, Barnes, Das Sarma, arXiv:1505.05154, Eqs. (4)-(5) (3D Dirac analogue)",
+            "beta_ln_v_general_v_over_c": "(2*alpha/(3*pi)) * (c - v)*(c + 2*v) / (c*(c + v))",
+            "beta_ln_v_instantaneous": "+(2*alpha)/(3*pi)",
+            "beta_ln_eps": "+alpha/(6*pi)",
+            "beta_alpha_instantaneous": "-(5/(6*pi)) * alpha^2  [d alpha / d ln(1/Q)]",
+            "Gamma_def": "Gamma = 5 * alpha_0 / (6 * pi)",
+            "running_alpha": "alpha_0 / (1 + Gamma * t)",
+            "running_v": "v_0 * (1 + Gamma * t)^(4/5)",
+            "running_eps": "eps_0 * (1 + Gamma * t)^(1/5)",
+            "structure_factor_asymptotic": "S_e^{inst}(q) ~ -(|q|^3 / (48*pi^2)) / [1 + Gamma*ln(Lambda/|q|)]^(2/5)",
+            "vertex_integral_exact": "(5/(3*Gamma)) * [(1 + Gamma*ell)^(3/5) - 1]  [DIVERGES as ell^(3/5); does NOT saturate!]",
+            "cone_integral_exact": "(25/(24*Gamma^2))*(1 + Gamma*ell)^(8/5) - (5/(3*Gamma^2))*(1 + Gamma*ell) + 5/(8*Gamma^2)  [ell^(8/5); NO ln L or ln ln L!]",
+            "relativistic_crossover_ell": "ell_rel = (1/Gamma) * [(c_light / v_0)^(5/4) - 1]",
+            "freq_integral_checks_G0p2": inst_check_table,
+        },
         "coulomb_rpa": {
+            "validity_regime": "Lorentz-invariant scalar QED (v = c_light) ONLY, or asymptotically above L_rel = a * exp(ell_rel)",
             "VX_b_formula": "(alpha_b / (6*pi)) * ln(Lambda / sqrt(q^2 + w^2/c^2))",
             "structure_factor_asymptotic": "S_e^{Coul}(q) ~ -(|q|^3 / (48*pi^2)) / [1 + (alpha_b/(6*pi))*ln(Lambda/|q|)]^2",
             "cutoff_shift_c0": "c_0 = gamma * ln(s) = (e^2 / (24*pi^2*eps_0*c)) * ln(s) under Lambda -> s * Lambda",
@@ -434,7 +551,8 @@ def main():
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
-    print(f"T3 PASS: coul_p2_last={coul_check_table[-1]['ratio_times_1pgT_sq']}, "
+    print(f"T3 PASS: inst_p25_last={inst_check_table[-1]['ratio_times_1pGT_pow2_5']}, "
+          f"lorentz_p2_last={coul_check_table[-1]['ratio_times_1pgT_sq']}, "
           f"mott_sat={mp.nstr(sat_const, 10)}, thermal_sat={mp.nstr(thermal_sat, 10)}")
 
 

@@ -179,6 +179,18 @@
       "rel_err": 1.1184999999969136e-05,
       "source": "arXiv:2510.25840v2",
       "tolerance": 0.0001
+    },
+    {
+      "computed_value": 1.3333333333333333,
+      "flagged": false,
+      "id": "AUD-16",
+      "location": "Sec. I, Eqs. (4)-(5), p. 3",
+      "note": "Exact match for 3D Dirac analogue; 1 complex scalar has 1/4 the screening (1/6 vs 2/3) giving total 5/(6 pi) alpha^2.",
+      "printed_claim": "d ln v_F / d ln mu = -2 alpha/(3 pi), d alpha / d ln mu = 2(N+1)/(3 pi) alpha^2 [4/3 at N=1]",
+      "printed_numeric": 1.3333333333333333,
+      "rel_err": 0.0,
+      "source": "arXiv:1505.05154",
+      "tolerance": 1e-12
     }
   ],
   "manual_reading_only": [
@@ -241,9 +253,14 @@
       "id": "MAN-12",
       "note": "Verified Phys. Rev. X 15, 031035 (Aug 2025), Xiao-Chuan Wu, Bipartite Fluctuations of Critical Fermi Surfaces.",
       "source": "Crossref DOI 10.1103/dflw-rksw"
+    },
+    {
+      "id": "MAN-13",
+      "note": "Throckmorton, Hofmann, Barnes, Das Sarma (2015): visually inspected pp. 2-3 (Eqs. (3)-(5)), 3D Dirac velocity+screening Coulomb RG analogue.",
+      "source": "arXiv:1505.05154 (PRB 92, 115101)"
     }
   ],
-  "n_checked_by_calculation": 15,
+  "n_checked_by_calculation": 16,
   "n_flagged": 7,
-  "n_manual_reading_only": 12
+  "n_manual_reading_only": 13
 }
