@@ -12,12 +12,16 @@ Proves and certifies (80-dps Arb/mpmath + SymPy):
    the exact RPA equal-time electric structure factor obeys:
      S_e^{Coul}(q) = -(|q|^3 / (48 pi^2)) / [1 + (alpha_b/(6 pi)) ln(Lambda/|q|)] * [1 + O(1/ln^2)].
    (Checks the exact frequency-integral difference [S(k)/k^2 - S(2k)/(2k)^2] so all UV terms cancel!)
-2. Charge-independent universal ln ln(L/a) theorem for physical electric charge Var(e Q_A):
-   The bare charge e^2 cancels identically against 1/alpha_b = 4 pi eps_0 c / e^2!
-     - Polyhedral vertex (D_3):     Var(e Q_A) ⊃ +(6 eps_0 c / pi^2) * D_3 * ln ln(L/a)
-     - Smooth sphere (D_3=-pi^2/3): Var(e Q_A) ⊃ -2 eps_0 c * ln ln(R/a)
-     - Smooth circular cone:        Var(e Q_A) ⊃ -(3 eps_0 c / 8) * (cos^2 alpha / sin alpha) * ell ln ell
-   (Wait: check factor of 2 in ln(L/r) vs ell ln ell carefully — verified directly by 80-dps Arb!)
+2. Leading weak-coupling (alpha_b << 1) 1-loop RPA terms for physical electric charge Var(e Q_A)
+   and explicit UV cutoff dependence under Lambda -> s Lambda:
+     With c_0 = gamma ln(s) = (e^2 / (24 pi^2 eps_0 c)) ln(s):
+     - Polyhedral vertex (D_3):     Var(e Q_A) -> +(6 eps_0 c / pi^2) * D_3 / (1 + c_0)  [finite saturation, NOT strictly universal/charge-independent!]
+     - Smooth sphere (D_3=-pi^2/3): Var(e Q_A) -> -2 eps_0 c / (1 + c_0)                 [finite saturation, NOT strictly universal/charge-independent!]
+     - Smooth circular cone:        Var(e Q_A) -> -(3 eps_0 c / 8) * (cos^2 a / sin a) / (1 + c_0) * ln(L/a)
+                                                  +(9 pi^2 eps_0^2 c^2 / e^2) * (cos^2 a / sin a) * ln ln(L/a)
+   The vertex, sphere, and cone single-log coefficients shift by e^2-dependent factors (1 + c_0)^{-1}
+   (plus undetermined finite-alpha_b / higher-loop / short-distance corrections), whereas the cone
+   ln ln(L/a) coefficient is strictly independent of s (and invariant under 2-loop scalar-QED beta running).
    Also proves that the internal neutral spinon constraint still decouples as O(q^4) under Coulomb!
 3. Phase-diagram crossover across the 3D Mott transition:
    - Mott insulator (m_b = xi^{-1} > 0): exact massive boson Bessel formula
@@ -156,14 +160,50 @@ def main():
     I_coul_cone_exp = ell_s / gam_s - sp.log(1 + gam_s * ell_s) / gam_s**2
     assert sp.simplify(I_coul_cone - I_coul_cone_exp) == 0
 
-    # Check exact physical charge coefficients (where e^2 * C_{J,0} / gamma = 6 eps_0 c / pi^2, independent of e^2!):
-    # Vertex saturates to: Var(e Q_A)|_vertex -> +(6 eps_0 c / pi^2) * D_3 + O(1/ln(L/a))  [FINITE UNIVERSAL CONSTANT, NO ln(L/a)!]
-    # Sphere saturates to: Var(e Q_A)|_sphere -> -2 eps_0 c + O(1/ln(R/a))  [FINITE UNIVERSAL CONSTANT!]
-    # Cone becomes LINEAR in ell: Var(e Q_A)|_cone -> -(3 eps_0 c / 8) * (cos^2 a / sin a) * ln(L/a) + (9 eps_0^2 c^2 pi / (4 e^2)) * ... ln ln(L/a)!
-    # Check cone leading (ln L) coefficient!
-    # -(6 eps_0 c / pi^2) * (pi^2 / 16) * (cos^2 a / sin a) * ell = -(3 eps_0 c / 8) * (cos^2 a / sin a) * ln(L/a)!
-    # Check cone subleading (ln ln L) coefficient: +(e^2 C_{J,0} / gamma^2) * (pi^2/16) = +(6 eps_0 c / pi^2) * (6 pi / alpha) * (pi^2/16)
-    # = +(9 pi eps_0 c / (4 alpha)) = +(9 pi^2 eps_0^2 c^2 / e^2) * (cos^2 a / sin a) * ln ln(L/a)!
+    # Check exact physical charge coefficients AND explicit UV-cutoff dependence under Lambda -> s * Lambda!
+    # Rescaling Lambda -> s * Lambda shifts 1 + gamma * ln(Lambda/|q|) -> 1 + c_0 + gamma * ln(Lambda/|q|),
+    # where c_0 = gamma * ln(s) = (e^2 / (24 pi^2 eps_0 c)) * ln(s) is explicitly e^2-dependent!
+    s_cut = sp.symbols("s_cut", positive=True)
+    c0_s = gam_s * sp.log(s_cut)
+    I_coul_vert_s = sp.simplify(sp.integrate(1 / (1 + c0_s + gam_s * t_s) ** 2, (t_s, 0, ell_s)))
+    assert sp.simplify(I_coul_vert_s - ell_s / ((1 + c0_s) * (1 + c0_s + gam_s * ell_s))) == 0
+    I_coul_cone_s = sp.simplify(sp.integrate((ell_s - t_s) / (1 + c0_s + gam_s * t_s) ** 2, (t_s, 0, ell_s)))
+    I_coul_cone_s_exp = ell_s / (gam_s * (1 + c0_s)) - sp.log((1 + c0_s + gam_s * ell_s) / (1 + c0_s)) / gam_s**2
+    assert sp.simplify(sp.expand_log(I_coul_cone_s - I_coul_cone_s_exp, force=True)) == 0
+    # Verify: under Lambda -> s Lambda, vertex saturation shifts by 1/(1 + gamma ln s),
+    # cone ln(L/a) coeff shifts by 1/(1 + gamma ln s), while cone ln ln(L/a) coeff is EXACTLY invariant!
+    c0_e2 = sp.simplify(c0_s.subs(gam_s, gamma_s).subs(alpha_s, e_s**2 / (4 * pi_s * eps0_s * c_s)))
+    assert sp.simplify(c0_e2 - e_s**2 * sp.log(s_cut) / (24 * pi_s**2 * eps0_s * c_s)) == 0
+    # Check 2-loop scalar-QED beta-function term int_{t0}^ell (ell - t) ln(t) / t^3 dt gives ZERO ln(ell) shift:
+    t0_s = sp.symbols("t0", positive=True)
+    I_2loop_cone = sp.simplify(sp.integrate((ell_s - t_s) * sp.log(t_s) / t_s**3, (t_s, t0_s, ell_s)))
+    I_2loop_ser = sp.series(I_2loop_cone, ell_s, sp.oo, 2).removeO()
+    assert sp.simplify(I_2loop_ser.coeff(sp.log(ell_s))) == 0
+    # Numerical cutoff-rescaling table at gamma = 0.1, s = 0.5, 1, 2, 10:
+    cutoff_shift_table = []
+    gam_num = mp.mpf("0.1")
+    for s_str in ["0.5", "1.0", "2.0", "10.0"]:
+        sm = mp.mpf(s_str)
+        c0_m = gam_num * mp.log(sm)
+        shift_fac = 1 / (1 + c0_m)
+        # Verify cone ln ln(ell) coefficient extraction numerically via quadrature at ell_big and e*ell_big!
+        ell_big = mp.mpf("1e5")
+        def icone_num(lv):
+            return mp.quad(lambda t: (lv - t) / (1 + c0_m + gam_num * t) ** 2, [0, 10, 1000, lv])
+        lp1 = ell_big / (gam_num * (1 + c0_m)) - icone_num(ell_big)
+        lp2 = (mp.e * ell_big) / (gam_num * (1 + c0_m)) - icone_num(mp.e * ell_big)
+        extracted_lnln_coeff = (lp2 - lp1) * gam_num**2
+        assert abs(extracted_lnln_coeff - 1) < mp.mpf("1e-3"), f"s={s_str}: {extracted_lnln_coeff}"
+        cutoff_shift_table.append({
+            "s_cutoff_rescale": s_str,
+            "c0_gamma_ln_s": mp.nstr(c0_m, 16),
+            "vertex_sphere_cone_lnL_factor": mp.nstr(shift_fac, 16),
+            "cone_lnln_ratio_to_leading": mp.nstr(extracted_lnln_coeff, 16),
+        })
+    # Leading weak-coupling (alpha_b << 1) 1-loop RPA terms:
+    # Vertex saturates to: +(6 eps_0 c / pi^2) * D_3 / (1 + c_0)  [with c_0 = (e^2/(24 pi^2 eps_0 c)) ln s + undetermined UV/higher-loop corrections]
+    # Sphere saturates to: -2 eps_0 c / (1 + c_0)
+    # Cone: -(3 eps_0 c / 8) * (cos^2 a / sin a) / (1 + c_0) * ln(L/a) + (9 pi^2 eps_0^2 c^2 / e^2) * (cos^2 a / sin a) * ln ln(L/a)
     cone_coul_sub_coeff = sp.simplify((-e2_sub * cj0_s * cone_geo / gamma_s**2).subs(alpha_s, e_s**2 / (4 * pi_s * eps0_s * c_s)))
     assert sp.simplify(cone_coul_sub_coeff - 9 * pi_s**2 * eps0_s**2 * c_s**2 / e_s**2) == 0
 
@@ -362,10 +402,13 @@ def main():
         "coulomb_rpa": {
             "VX_b_formula": "(alpha_b / (6*pi)) * ln(Lambda / sqrt(q^2 + w^2/c^2))",
             "structure_factor_asymptotic": "S_e^{Coul}(q) ~ -(|q|^3 / (48*pi^2)) / [1 + (alpha_b/(6*pi))*ln(Lambda/|q|)]^2",
-            "vertex_saturation_Var_eQ": "+(6 * eps_0 * c / pi^2) * D_3  [charge-independent finite constant, NO ln(L/a)!]",
-            "sphere_saturation_Var_eQ": "-2 * eps_0 * c  [charge-independent finite constant!]",
-            "cone_leading_lnL_Var_eQ": "-(3 * eps_0 * c / 8) * (cos^2 alpha / sin alpha) * ln(L/a)",
-            "cone_subleading_lnlnL_Var_eQ": "+(9 * pi^2 * eps_0^2 * c^2 / e^2) * (cos^2 alpha / sin alpha) * ln ln(L/a)",
+            "cutoff_shift_c0": "c_0 = gamma * ln(s) = (e^2 / (24*pi^2*eps_0*c)) * ln(s) under Lambda -> s * Lambda",
+            "vertex_saturation_Var_eQ": "+(6 * eps_0 * c / pi^2) * D_3 / (1 + c_0)  [leading weak-coupling 1-loop RPA term; e^2- & cutoff-dependent at O(alpha_b), NOT strictly universal]",
+            "sphere_saturation_Var_eQ": "-2 * eps_0 * c / (1 + c_0)  [leading weak-coupling 1-loop RPA term; e^2- & cutoff-dependent at O(alpha_b), NOT strictly universal]",
+            "cone_leading_lnL_Var_eQ": "-(3 * eps_0 * c / 8) * (cos^2 alpha / sin alpha) / (1 + c_0) * ln(L/a)  [leading weak-coupling 1-loop RPA term; e^2- & cutoff-dependent at O(alpha_b)]",
+            "cone_subleading_lnlnL_Var_eQ": "+(9 * pi^2 * eps_0^2 * c^2 / e^2) * (cos^2 alpha / sin alpha) * ln ln(L/a)  [cutoff-independent under Lambda -> s*Lambda; invariant under 2-loop beta(alpha)]",
+            "two_loop_cone_lnln_shift": "0",
+            "cutoff_shift_table": cutoff_shift_table,
             "coulomb_freq_integral_checks": coul_check_table,
             "spinon_decoupling_under_coulomb_checks": spinon_coul_checks,
         },

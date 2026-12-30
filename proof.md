@@ -14,7 +14,7 @@ This work is a **partial result** advancing **PC-1712** (`PC-001712`, *Universal
 
 We do **not** claim to prove that a specific microscopic Hamiltonian (such as a hyper-kagome Hubbard model) flows to this continuous fixed point, nor do we compute the non-Gaussian 4th cumulant for an interacting $O(2)$ theory beyond the Gaussian sector or for arbitrary sharp polyhedral cones in closed form.
 
-Below, **five new theorems** (Theorems 1–5) plus a **dynamic primary-source printed-PDF audit** address the major open facets of `PC-1712` beyond `#9781`: full counting statistics / finite-twist Wilson surface $\ln\langle e^{i\theta Q_A}\rangle$ and $C_4$, upper-critical-dimension ($d+z=4$) marginal-interaction $\ln\ell$ cone term and 3D spinon-Lindhard analysis, unscreened 3D Coulomb marginal screening (plus Mott/FL and finite-$T$ crossovers), general $k$-valent convex polyhedral vertices (exact right simplex, all five Platonic solids, $n$-gonal pyramid $\to$ circular cone crossover, and exact $C_3$ flat-limit audit of `2510.25840v2` SM Eq. (C13)), and complete reconciliation of the Herviou et al. Eq. (79) wedge discrepancy flagged on the `PC-1712` problem card.
+Below, **five new theorems** (Theorems 1–5) plus a **dynamic primary-source printed-PDF audit** address the major open facets of `PC-1712` beyond `#9781`: full counting statistics / finite-twist Wilson surface $\ln\langle e^{i\theta Q_A}\rangle$ and $C_4$, upper-critical-dimension ($d+z=4$) marginal-interaction $\ln\ell$ cone term and 3D spinon-Lindhard analysis, unscreened 3D Coulomb marginal screening (weak-coupling 1-loop RPA saturation and cutoff-independent cone $\ln\ln$ term, plus Mott/FL and finite-$T$ crossovers), general $k$-valent convex polyhedral vertices (exact right simplex, all five Platonic solids, $n$-gonal pyramid $\to$ circular cone crossover, and exact $C_3$ flat-limit audit of `2510.25840v2` SM Eq. (C13)), and complete reconciliation of the Herviou et al. Eq. (79) wedge discrepancy flagged on the `PC-1712` problem card.
 
 ---
 
@@ -26,18 +26,19 @@ Script: `scripts/prove_theorem_1.py` $\to$ `data/results_t1.json`. Independent c
 
 For the free complex rotor $\phi = (\phi_1 + i\phi_2)/\sqrt{2}$ with canonical Hamiltonian kernel $K = \sqrt{-\nabla^2}$ ($c = 1$) and electric charge density $\rho = \phi_1\pi_2 - \phi_2\pi_1$ inside a spatial subregion $A$, the ground-state covariance blocks are $X_A = \frac{1}{2} K^{-1}|_A$ and $P_A = \frac{1}{2} K|_A$. Setting the positive-semidefinite boundary operator
 $$C_A \equiv 4 X_A P_A - I_A = K^{-1}|_A K|_A - I_A = -(K^{-1})_{A A^c} K_{A^c A} \succeq 0,$$
-the exact Wilson-surface generating function is
-$$\ln\bigl\langle e^{i\theta Q_A}\bigr\rangle = -\operatorname{Tr}\ln\!\left[I_A + 4\sin^2\!\left(\frac{\theta}{2}\right) C_A\right].$$
+the factor of $4$ is already absorbed inside $C_A$ (for a single thermal mode of occupation parameter $q$, $X = \frac{1}{2\omega}\frac{1+q}{1-q}$ and $P = \frac{\omega}{2}\frac{1+q}{1-q}$, so $\lambda = 4XP - 1 = \frac{4q}{(1-q)^2}$), and the exact Wilson-surface generating function is
+$$\ln\bigl\langle e^{i\theta Q_A}\bigr\rangle = -\operatorname{Tr}\ln\!\left[I_A + \sin^2\!\left(\frac{\theta}{2}\right) C_A\right].$$
+(Equivalently, with $\tilde{C}_A \equiv X_A P_A - \frac{1}{4} I_A = \frac{1}{4} C_A$, this reads $-\operatorname{Tr}\ln[I_A + 4\sin^2(\theta/2)\tilde{C}_A]$.)
 
 Expanding in $\theta$ via SymPy (`cumulant_polynomials_in_CA_eigenvalue_lam`) proves:
 - All odd cumulants vanish identically: $C_{2m+1}(A) \equiv 0$ (by charge-conjugation symmetry $\phi \leftrightarrow \phi^*$).
-- Exact even cumulants in terms of the eigenvalues $\{\lambda_n \ge 0\}$ of $C_A$:
-  $$C_2(A) = 2\operatorname{Tr}(C_A), \qquad C_4(A) = 2\operatorname{Tr}(C_A) + 12\operatorname{Tr}(C_A^2),$$
-  $$C_6(A) = 2\operatorname{Tr}(C_A) + 60\operatorname{Tr}(C_A^2) + 240\operatorname{Tr}(C_A^3), \qquad C_8(A) = 2\operatorname{Tr}(C_A) + 252\operatorname{Tr}(C_A^2) + 3360\operatorname{Tr}(C_A^3) + 10080\operatorname{Tr}(C_A^4).$$
+- Exact even cumulants in terms of the eigenvalues $\{\lambda_n \ge 0\}$ of $C_A = 4 X_A P_A - I_A$:
+  $$C_2(A) = \frac{1}{2}\operatorname{Tr}(C_A), \qquad C_4(A) = \frac{1}{2}\operatorname{Tr}(C_A) + \frac{3}{4}\operatorname{Tr}(C_A^2),$$
+  $$C_6(A) = \frac{1}{2}\operatorname{Tr}(C_A) + \frac{15}{4}\operatorname{Tr}(C_A^2) + \frac{15}{4}\operatorname{Tr}(C_A^3), \qquad C_8(A) = \frac{1}{2}\operatorname{Tr}(C_A) + \frac{63}{4}\operatorname{Tr}(C_A^2) + \frac{105}{2}\operatorname{Tr}(C_A^3) + \frac{315}{8}\operatorname{Tr}(C_A^4).$$
 - Because $C_A \succeq 0$, the total charge fluctuations are **strictly super-Gaussian**: $C_4(A) > C_2(A) > 0$ and $C_6(A) > C_4(A) > 0$ whenever $C_A \neq 0$.
-- The exact continuum propagators $G_\phi(r) = 1/(4\pi^2 r^2)$ and $\langle\pi(x)\pi(0)\rangle = -\nabla^2 G_\phi(r) = -1/(2\pi^2 r^4)$ yield $C_2(A) = -2\operatorname{Tr}[(K^{-1})_{AA^c} K_{A^c A}] = \int_A \int_{A^c} \frac{dx\,dy}{4\pi^4 |x-y|^6}$, reproducing $C_{J,0} = 1/(4\pi^4)$ (`0.00256649556367108379728819581678`).
-- Cross-checked on a 4-site harmonic ring ($L=4$, $m=0.7$, $A=\{0,1\}$) against direct Wick contraction and 64-point complex Cauchy differentiation (`max_err = 1.074e-13`; C++17 `C2 = 0.392691980218109`, `C4 = 0.763688864874636`, exact agreement).
-- On a 3D antiperiodic cubic lattice ($L=10$, strictly positive-definite $K$ with no $k=0$ zero mode), exact cubes $l=1,\dots,4$ verify $\lambda_{\min} > 0$ and strict super-Gaussianity at both criticality ($m=0$: $l=4$ gives $C_2 = 3.021705$, $C_4 = 4.534118$, $C_6 = 15.162343$, $\ln\langle(-1)^{Q_A}\rangle = -5.300832$) and in the gapped Mott insulator ($m=1$: $l=4$ gives $C_2 = 1.494376$, $C_4 = 1.703138$).
+- In the continuum, $G_\phi(r) = X(r) = 1/(4\pi^2 r^2)$ and $G_\pi(r) = P(r) = -\nabla^2 G_\phi(r) = -1/(2\pi^2 r^4)$ (so $K^{-1}(r) = 2 X(r)$ and $K(r) = 2 P(r)$), yielding $C_2(A) = -\frac{1}{2}\operatorname{Tr}[(K^{-1})_{AA^c} K_{A^c A}] = -2\operatorname{Tr}[X_{AA^c} P_{A^c A}] = \int_A \int_{A^c} \frac{dx\,dy}{4\pi^4 |x-y|^6}$, reproducing $C_{J,0} = 1/(4\pi^4)$ (`0.00256649556367108379728819581678`).
+- **Triple verification without reusing the determinant formula** on a 4-site harmonic ring ($L=4$, $m=0.7$, $A=\{0,1\}$): (i) brute-force flavor-factored canonical quantum Wick contractions of $\langle Q_A^2\rangle$, $\langle Q_A^4\rangle$, $\langle Q_A^6\rangle$ directly from $X, P$ and $[\phi_i, \pi_j] = i\delta_{ij}$; (ii) explicit Williamson normal-mode integer-charge PMF $P(Q_A = n)$ (`pmf_norm_err = 2.22e-16`); and (iii) the corrected determinant formula + 64-point complex Cauchy differentiation all agree identically: `C2 = 0.09817299505453`, `C4 = 0.12136030034556`, `C6 = 0.23406225256499`, `lnZ(pi) = -0.18245793124258`, `lnZ(pi/3) = -0.04814719744067` (`max_err = 3.04e-13`; independent C++17 direct Wick contraction agrees to machine precision).
+- On a 3D antiperiodic cubic lattice ($L=10$, strictly positive-definite $K$ with no $k=0$ zero mode), exact cubes $l=1,\dots,4$ verify $\lambda_{\min} > 0$, strict super-Gaussianity, direct Wick contraction at $l=1$ (`wick_C2_err = 0.0`, `wick_C4_err = 1.11e-16`), and explicit integer-charge PMF at $l=1,2$ (`pmf_C4_err <= 1.75e-15`, `pmf_lnZ_pi_err <= 2.78e-15`). At criticality ($m=0, l=4$): $C_2 = 0.755426$, $C_4 = 0.849952$, $C_6 = 1.299596$, $\ln\langle(-1)^{Q_A}\rangle = -1.453415$; in the gapped Mott insulator ($m=1, l=4$): $C_2 = 0.373594$, $C_4 = 0.386642$, $C_6 = 0.441001$, $\ln\langle(-1)^{Q_A}\rangle = -0.738677$.
 
 ### 1.2 Exact $S^1_{2\pi}\times H^3$ ball Wilson surface: XY boson $|\theta|^3$ cusp vs. Dirac fermion
 
@@ -84,7 +85,7 @@ matches $\eta/(1+\eta)$ to all 24 printed digits across $\eta \in [0.1, 10]$ (wi
 
 Script: `scripts/prove_theorem_3.py` $\to$ `data/results_t3.json`. Independent cross-check: `cpp/crosscheck.cpp`.
 
-### 3.1 Unscreened 3D Coulomb screening: charge-independent saturation and cone $\ln^2 \to \ln$ reduction
+### 3.1 Unscreened 3D Coulomb screening: leading weak-coupling saturation and cutoff-independent cone $\ln\ln$ term
 
 Because spinons are electrically neutral, the physical 3D Coulomb interaction $V(q) = e^2/(\varepsilon_0 q^2)$ (Heaviside–Lorentz; $\alpha_b = e^2/(4\pi\varepsilon_0 c)$) couples only to the charged rotor. Using $X_b(q,\omega) = \frac{q^2}{48\pi^2 c}\ln\frac{\Lambda^2}{q^2 + \omega^2/c^2}$ gives
 $$V(q) X_b(q,\omega) = \frac{\alpha_b}{6\pi}\ln\!\frac{\Lambda}{\sqrt{q^2 + \omega^2/c^2}},$$
@@ -92,11 +93,14 @@ reproducing the 1-loop scalar-QED running $\alpha_{\mathrm{eff}}(Q) = \alpha_b/[
 $$S_e^{\mathrm{Coul}}(q) \sim -\frac{|q|^3}{48\pi^2\,\bigl[1 + \gamma\ln(\Lambda/|q|)\bigr]^2}.$$
 Verified via 80-dps `mpmath` frequency integration of $[F(q) - F(2q)]/q$ (at $g_L = 0.05$, multiplying by $(1 + \gamma\ln(1/q))^2$ converges `1.1512 -> 1.1036 -> 1.0717 -> 1.0518 -> 1.0406` toward $1$, whereas the naive linear power fails badly). Including the neutral spinon Schur complement preserves the exact Coulomb-screened $|q|^3$ asymptote (`ratio_with_spinon_over_bare_coul = 0.9999998566706955` at $q = 10^{-6}$).
 
-Integrating $r^{-1}[1 + \gamma\ln(r/a)]^{-2}$ yields exact **charge-independent** ($e^2$ cancels identically against $\alpha_b^{-1} = 4\pi\varepsilon_0 c/e^2$!) predictions for the physical electric charge variance $\operatorname{Var}(e Q_A)$:
-- **Any polyhedral vertex ($D_3$):** saturates to the finite universal constant $\operatorname{Var}(e Q_A)|_{\mathrm{vertex}} \to +\frac{6\varepsilon_0 c}{\pi^2} D_3 + O(1/\ln(L/a))$ (**no** $\ln(L/a)$ divergence!).
-- **Smooth sphere ($D_3 = -\pi^2/3$):** saturates to $-2\varepsilon_0 c + O(1/\ln(R/a))$ (independent of both $e$ and $\pi$!).
+Integrating $r^{-1}[1 + c_0 + \gamma\ln(r/a)]^{-2}$ — where rescaling the UV cutoff $\Lambda \to s\Lambda$ introduces the explicitly $e^2$-dependent shift $c_0 = \gamma\ln s = \frac{e^2}{24\pi^2\varepsilon_0 c}\ln s$ — reveals a sharp distinction between cutoff-dependent leading weak-coupling terms and the cutoff-independent cone double-log term:
+- **Any polyhedral vertex ($D_3$):** saturates to a finite constant (no $\ln(L/a)$ divergence), whose **leading weak-coupling ($\alpha_b \ll 1$) 1-loop RPA expression** is
+  $$\operatorname{Var}(e Q_A)\big|_{\mathrm{vertex}} \longrightarrow \frac{6\varepsilon_0 c}{\pi^2} D_3\cdot\frac{1}{1 + \frac{e^2}{24\pi^2\varepsilon_0 c}\ln s} = \frac{6\varepsilon_0 c}{\pi^2} D_3\left[1 - \frac{e^2}{24\pi^2\varepsilon_0 c}\ln s + O(e^4)\right],$$
+  which is **not** strictly universal or exactly charge-independent because it acquires $e^2$- and cutoff-dependent shifts under $\Lambda \to s\Lambda$ (plus undetermined finite-$\alpha_b$, higher-loop, and short-distance corrections).
+- **Smooth sphere ($D_3 = -\pi^2/3$):** likewise saturates to a finite constant with leading weak-coupling 1-loop RPA value $-2\varepsilon_0 c / \bigl[1 + \frac{e^2}{24\pi^2\varepsilon_0 c}\ln s\bigr]$ (not strictly universal or exactly charge-independent).
 - **Circular cone:** the double logarithm $\ln^2(L/a)$ collapses to a **single logarithm**:
-  $$\operatorname{Var}(e Q_A)\big|_{\mathrm{cone}} \supset -\frac{3\varepsilon_0 c}{8}\frac{\cos^2\alpha}{\sin\alpha}\ln\!\left(\frac{L}{a}\right) + \frac{9\pi^2\varepsilon_0^2 c^2}{e^2}\frac{\cos^2\alpha}{\sin\alpha}\ln\ln\!\left(\frac{L}{a}\right).$$
+  $$\operatorname{Var}(e Q_A)\big|_{\mathrm{cone}} \supset -\frac{3\varepsilon_0 c}{8}\frac{\cos^2\alpha}{\sin\alpha}\cdot\frac{1}{1 + \frac{e^2}{24\pi^2\varepsilon_0 c}\ln s}\ln\!\left(\frac{L}{a}\right) + \frac{9\pi^2\varepsilon_0^2 c^2}{e^2}\frac{\cos^2\alpha}{\sin\alpha}\ln\ln\!\left(\frac{L}{a}\right).$$
+  The single-log coefficient is a **leading weak-coupling term** carrying the same $e^2$- and cutoff-dependent factor $(1 + c_0)^{-1}$ (plus undetermined finite-$\alpha_b$ corrections), whereas the subleading $\ln\ln(L/a)$ coefficient $+\frac{9\pi^2\varepsilon_0^2 c^2}{e^2}\frac{\cos^2\alpha}{\sin\alpha}$ is **strictly independent of $s$** under $\Lambda \to s\Lambda$ (since $\ln(1 + \frac{\gamma\ell}{1+c_0}) = \ln\ell + \ln(\frac{\gamma}{1+c_0}) + O(1/\ell)$) and invariant under the 2-loop scalar-QED $\beta(\alpha)$ running term $\int(\ell - t)\frac{\ln t}{t^3}\,dt$ (verified symbolically in SymPy and numerically at $\gamma = 0.1$: for $s = 0.5, 1, 2, 10$, $(1+c_0)^{-1} = 1.0745, 1.0000, 0.9352, 0.8128$ while the extracted $\ln\ln\ell$ coefficient remains $0.99994, 0.99994, 0.99993, 0.99992 \to 1$).
 
 ### 3.2 Mott-insulator, Fermi-liquid, and finite-temperature crossovers
 

@@ -6,6 +6,9 @@ export PYTHONDONTWRITEBYTECODE=1
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
+export BLIS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export FLINT_NUM_THREADS=1
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
@@ -43,7 +46,7 @@ python3 -B scripts/make_figures.py
 echo "=== [6/8] Verify SHA-256 manifest ==="
 python3 -B scripts/build_manifest.py verify
 
-echo "=== [7/8] Run 36 adversarial tamper tests ==="
+echo "=== [7/8] Run 38 adversarial tamper tests ==="
 python3 -B scripts/tamper_tests.py
 
 echo "=== [8/8] Markdown math, hygiene, PYC_COUNT, and LEAK_HITS ==="

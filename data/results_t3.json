@@ -1,8 +1,8 @@
 {
   "coulomb_rpa": {
     "VX_b_formula": "(alpha_b / (6*pi)) * ln(Lambda / sqrt(q^2 + w^2/c^2))",
-    "cone_leading_lnL_Var_eQ": "-(3 * eps_0 * c / 8) * (cos^2 alpha / sin alpha) * ln(L/a)",
-    "cone_subleading_lnlnL_Var_eQ": "+(9 * pi^2 * eps_0^2 * c^2 / e^2) * (cos^2 alpha / sin alpha) * ln ln(L/a)",
+    "cone_leading_lnL_Var_eQ": "-(3 * eps_0 * c / 8) * (cos^2 alpha / sin alpha) / (1 + c_0) * ln(L/a)  [leading weak-coupling 1-loop RPA term; e^2- & cutoff-dependent at O(alpha_b)]",
+    "cone_subleading_lnlnL_Var_eQ": "+(9 * pi^2 * eps_0^2 * c^2 / e^2) * (cos^2 alpha / sin alpha) * ln ln(L/a)  [cutoff-independent under Lambda -> s*Lambda; invariant under 2-loop beta(alpha)]",
     "coulomb_freq_integral_checks": [
       {
         "ln_inv_q": "6.907755279",
@@ -45,7 +45,34 @@
         "ratio_times_1pgT_sq": "1.040597173755105"
       }
     ],
-    "sphere_saturation_Var_eQ": "-2 * eps_0 * c  [charge-independent finite constant!]",
+    "cutoff_shift_c0": "c_0 = gamma * ln(s) = (e^2 / (24*pi^2*eps_0*c)) * ln(s) under Lambda -> s * Lambda",
+    "cutoff_shift_table": [
+      {
+        "c0_gamma_ln_s": "-0.06931471805599453",
+        "cone_lnln_ratio_to_leading": "0.9999411732144483",
+        "s_cutoff_rescale": "0.5",
+        "vertex_sphere_cone_lnL_factor": "1.074477075549331"
+      },
+      {
+        "c0_gamma_ln_s": "0.0",
+        "cone_lnln_ratio_to_leading": "0.999936792267124",
+        "s_cutoff_rescale": "1.0",
+        "vertex_sphere_cone_lnL_factor": "1.0"
+      },
+      {
+        "c0_gamma_ln_s": "0.06931471805599453",
+        "cone_lnln_ratio_to_leading": "0.9999324113613337",
+        "s_cutoff_rescale": "2.0",
+        "vertex_sphere_cone_lnL_factor": "0.9351783746304286"
+      },
+      {
+        "c0_gamma_ln_s": "0.2302585092994046",
+        "cone_lnln_ratio_to_leading": "0.999922239373276",
+        "s_cutoff_rescale": "10.0",
+        "vertex_sphere_cone_lnL_factor": "0.812837295935039"
+      }
+    ],
+    "sphere_saturation_Var_eQ": "-2 * eps_0 * c / (1 + c_0)  [leading weak-coupling 1-loop RPA term; e^2- & cutoff-dependent at O(alpha_b), NOT strictly universal]",
     "spinon_decoupling_under_coulomb_checks": [
       {
         "q": "1e-2",
@@ -61,7 +88,8 @@
       }
     ],
     "structure_factor_asymptotic": "S_e^{Coul}(q) ~ -(|q|^3 / (48*pi^2)) / [1 + (alpha_b/(6*pi))*ln(Lambda/|q|)]^2",
-    "vertex_saturation_Var_eQ": "+(6 * eps_0 * c / pi^2) * D_3  [charge-independent finite constant, NO ln(L/a)!]"
+    "two_loop_cone_lnln_shift": "0",
+    "vertex_saturation_Var_eQ": "+(6 * eps_0 * c / pi^2) * D_3 / (1 + c_0)  [leading weak-coupling 1-loop RPA term; e^2- & cutoff-dependent at O(alpha_b), NOT strictly universal]"
   },
   "finite_temperature_crossover": {
     "Phi_T_exact": "x^4 * cosh(x)^2 / sinh(x)^4, x = pi * T * r / c",

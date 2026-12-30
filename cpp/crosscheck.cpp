@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <complex>
 #include <cstdint>
 #include <iomanip>
 #include <iostream>
@@ -129,22 +130,88 @@ double check_t1(const GLRule& gl) {
             Ki[static_cast<size_t>(i)][static_cast<size_t>(j)] = ski;
         }
     }
-    // A = {0, 1}: 2x2 matrix C_A = Ki_AA * K_AA - I
-    double c00 = Ki[0][0] * K[0][0] + Ki[0][1] * K[1][0] - 1.0;
-    double c01 = Ki[0][0] * K[0][1] + Ki[0][1] * K[1][1];
-    double c10 = Ki[1][0] * K[0][0] + Ki[1][1] * K[1][0];
-    double c11 = Ki[1][0] * K[0][1] + Ki[1][1] * K[1][1] - 1.0;
+    // A = {0, 1}: 2x2 matrix C_A = 4 X_A P_A - I = Ki_AA * K_AA - I
+    // Corrected generating function: ln <e^{i th Q_A}> = -Tr ln[I + sin^2(th/2) C_A]
+    std::array<std::array<double, 2>, 2> XA{}, PA{};
+    for (int i = 0; i < 2; ++i) {
+        for (int j = 0; j < 2; ++j) {
+            XA[static_cast<size_t>(i)][static_cast<size_t>(j)] = 0.5 * Ki[static_cast<size_t>(i)][static_cast<size_t>(j)];
+            PA[static_cast<size_t>(i)][static_cast<size_t>(j)] = 0.5 * K[static_cast<size_t>(i)][static_cast<size_t>(j)];
+        }
+    }
+    double c00 = 4.0 * (XA[0][0] * PA[0][0] + XA[0][1] * PA[1][0]) - 1.0;
+    double c01 = 4.0 * (XA[0][0] * PA[0][1] + XA[0][1] * PA[1][1]);
+    double c10 = 4.0 * (XA[1][0] * PA[0][0] + XA[1][1] * PA[1][0]);
+    double c11 = 4.0 * (XA[1][0] * PA[0][1] + XA[1][1] * PA[1][1]) - 1.0;
     double tr1 = c00 + c11;
     double tr2 = c00 * c00 + 2.0 * c01 * c10 + c11 * c11;
-    double c2_ring = 2.0 * tr1;
-    double c4_ring = 2.0 * tr1 + 12.0 * tr2;
-    // Compare with Wick C2 = -2 sum_{i in A, j in Ac} Ki[i][j] K[i][j]
-    double c2_wick = 0.0;
+    double c2_ring = 0.5 * tr1;
+    double c4_ring = 0.5 * tr1 + 0.75 * tr2;
+    // Compare against TWO independent non-determinant calculations:
+    // (1) Cross-boundary 2-point Wick C2 = -2 sum_{i in A, j in Ac} X[i][j] P[i][j]
+    double c2_wick_cross = 0.0;
     for (int i = 0; i < 2; ++i)
         for (int j = 2; j < 4; ++j)
-            c2_wick += -2.0 * Ki[static_cast<size_t>(i)][static_cast<size_t>(j)] * K[static_cast<size_t>(i)][static_cast<size_t>(j)];
+            c2_wick_cross += -2.0 * (0.5 * Ki[static_cast<size_t>(i)][static_cast<size_t>(j)]) *
+                             (0.5 * K[static_cast<size_t>(i)][static_cast<size_t>(j)]);
+    // (2) Direct canonical quantum Wick contraction of <Q_A^2> and <Q_A^4> (NO determinant formula!)
+    using Op = std::pair<int, int>;  // (kind: 0=phi, 1=pi; site in {0,1})
+    auto wick_ordered = [&](auto& self, const std::vector<Op>& ops) -> std::complex<double> {
+        if (ops.empty()) return {1.0, 0.0};
+        auto [k0, i0] = ops[0];
+        std::complex<double> tot{0.0, 0.0};
+        for (size_t p = 1; p < ops.size(); ++p) {
+            auto [k1, i1] = ops[p];
+            std::complex<double> c{0.0, 0.0};
+            if (k0 == 0 && k1 == 0) c = XA[static_cast<size_t>(i0)][static_cast<size_t>(i1)];
+            else if (k0 == 1 && k1 == 1) c = PA[static_cast<size_t>(i0)][static_cast<size_t>(i1)];
+            else if (k0 == 0 && k1 == 1) c = (i0 == i1) ? std::complex<double>{0.0, 0.5} : std::complex<double>{0.0, 0.0};
+            else c = (i0 == i1) ? std::complex<double>{0.0, -0.5} : std::complex<double>{0.0, 0.0};
+            if (std::abs(c) > 0.0) {
+                std::vector<Op> rem;
+                rem.reserve(ops.size() - 2);
+                for (size_t q = 1; q < ops.size(); ++q) {
+                    if (q != p) rem.push_back(ops[q]);
+                }
+                tot += c * self(self, rem);
+            }
+        }
+        return tot;
+    };
+    struct QTerm { double sgn; Op o1; Op o2; };
+    std::vector<QTerm> qterms;
+    for (int j = 0; j < 2; ++j) {
+        qterms.push_back({+1.0, {0, j}, {1, j}});  // +phi_1(j) pi_2(j)
+        qterms.push_back({-1.0, {1, j}, {0, j}});  // -pi_1(j) phi_2(j)
+    }
+    auto wick_moment = [&](int order) -> double {
+        std::vector<Op> ops1, ops2;
+        std::complex<double> tot{0.0, 0.0};
+        auto rec = [&](auto& self, int depth, double sgn) -> void {
+            if (depth == order) {
+                tot += sgn * wick_ordered(wick_ordered, ops1) * wick_ordered(wick_ordered, ops2);
+                return;
+            }
+            for (const auto& t : qterms) {
+                ops1.push_back(t.o1);
+                ops2.push_back(t.o2);
+                self(self, depth + 1, sgn * t.sgn);
+                ops1.pop_back();
+                ops2.pop_back();
+            }
+        };
+        rec(rec, 0, 1.0);
+        return tot.real();
+    };
+    double mu2_w = wick_moment(2);
+    double mu4_w = wick_moment(4);
+    double c2_wick = mu2_w;
+    double c4_wick = mu4_w - 3.0 * mu2_w * mu2_w;
+    max_err = std::max(max_err, std::abs(c2_ring - c2_wick_cross));
     max_err = std::max(max_err, std::abs(c2_ring - c2_wick));
+    max_err = std::max(max_err, std::abs(c4_ring - c4_wick));
     std::cout << std::setprecision(15) << "T1_ring_C2=" << c2_ring << " T1_ring_C4=" << c4_ring
+              << " T1_ring_C2_wick=" << c2_wick << " T1_ring_C4_wick=" << c4_wick
               << " T1_max_err=" << std::scientific << max_err << std::defaultfloat << "\n";
     return max_err;
 }

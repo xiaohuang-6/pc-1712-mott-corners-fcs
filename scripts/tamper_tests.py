@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""36 adversarial math, code, audit, and manifest tamper tests for PC-1712."""
+"""38 adversarial math, code, audit, and manifest tamper tests for PC-1712."""
 import json
 import math
 import os
@@ -68,10 +68,14 @@ def main():
         passed.append(run_opt_refusal(sname, "-O"))
         passed.append(run_opt_refusal(sname, "PYTHONOPTIMIZE=1"))
 
-    # --- Group B (4 tests): T1 Wilson surface & cumulant invariants ---
+    # --- Group B (5 tests): T1 Wilson surface, corrected factor-of-4 & non-det cumulant invariants ---
     def t1_bad_cumulant():
-        assert t1["cumulant_polynomials_in_CA_eigenvalue_lam"]["C4"] == "12*lam**2 + 3*lam"
-    passed.append(expect_fail("t1_corrupt_C4_linear_coeff", t1_bad_cumulant))
+        assert t1["cumulant_polynomials_in_CA_eigenvalue_lam"]["C4"] == "12*lam**2 + 2*lam"
+    passed.append(expect_fail("t1_reject_old_4x_C4_polynomial", t1_bad_cumulant))
+
+    def t1_bad_ring_var():
+        assert abs(t1["ring_L4_check"]["C2_det"] - 0.39269198021811) < 1e-6
+    passed.append(expect_fail("t1_reject_old_4x_ring_variance", t1_bad_ring_var))
 
     def t1_bad_z2():
         assert abs(float(t1["ball_wilson_surface"]["plancherel_checks"][-1]["xy_exact"]) - 1.0 / 48.0) < 1e-12
@@ -106,12 +110,17 @@ def main():
         assert ib <= 0.0 or ib >= 1.0
     passed.append(expect_fail("t2_lindhard_bubble_out_of_unit_interval", t2_bad_lindhard_range))
 
-    # --- Group D (3 tests): T3 Coulomb power-2 law, Mott saturation, finite-T ---
+    # --- Group D (4 tests): T3 Coulomb power-2 law, cutoff shift, Mott saturation, finite-T ---
     def t3_bad_coul_power1():
         last = t3["coulomb_rpa"]["coulomb_freq_integral_checks"][-1]
         # Power 1 differs massively from actual ratio_bare!
         assert abs(float(last["ratio_bare"]) / float(last["pred_pow1"]) - 1.0) < 0.1
     passed.append(expect_fail("t3_reject_wrong_coulomb_power1", t3_bad_coul_power1))
+
+    def t3_fake_cutoff_indep_vertex():
+        tbl = t3["coulomb_rpa"]["cutoff_shift_table"]
+        assert abs(float(tbl[-1]["vertex_sphere_cone_lnL_factor"]) - 1.0) < 1e-3
+    passed.append(expect_fail("t3_reject_fake_cutoff_independence_of_vertex", t3_fake_cutoff_indep_vertex))
 
     def t3_bad_fl_limit():
         val = float(t3["metallic_fl_crossover"]["table"][0]["S_over_N0_k"])

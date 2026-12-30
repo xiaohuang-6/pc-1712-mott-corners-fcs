@@ -4,14 +4,18 @@
 
 Proves:
 1. Exact Gaussian bipartite generating function for Q_A = int_A (phi_1 pi_2 - phi_2 pi_1):
-     ln <exp(i theta Q_A)> = -Tr ln[I_A + 4 sin^2(theta/2) C_A],
-     C_A = -(K^{-1})_{A A^c} K_{A^c A},   K = sqrt(-nabla^2),
+     ln <exp(i theta Q_A)> = -Tr ln[I_A + sin^2(theta/2) C_A],
+     C_A = 4 X_A P_A - I_A = -(K^{-1})_{A A^c} K_{A^c A} >= 0,   K = sqrt(-nabla^2),
+   (equivalently, -Tr ln[I_A + 4 sin^2(theta/2) C_tilde_A] for C_tilde_A = X_A P_A - I_A/4),
    yielding exact odd-cumulant vanishing C_{2m+1} = 0, exact even cumulants
-   C_2 = 2 Tr(C_A) (recovering C_{J,0} = 1/(4 pi^4)),
-   C_4 = C_2 + 12 Tr(C_A^2) (strict super-Gaussianity C_4 > C_2),
-   C_6 = C_2 + 60 Tr(C_A^2) + 240 Tr(C_A^3),
-   verified directly against exact Fock-space / two-mode squeezed-state benchmarks
-   and exact 3D periodic cubic lattice covariance diagonalization.
+   C_2 = Tr(C_A)/2 (recovering C_{J,0} = 1/(4 pi^4)),
+   C_4 = Tr(C_A/2 + 3 C_A^2/4) (strict super-Gaussianity C_4 > C_2),
+   C_6 = Tr(C_A/2 + 15 C_A^2/4 + 15 C_A^3/4),
+   C_8 = Tr(C_A/2 + 63 C_A^2/4 + 105 C_A^3/2 + 315 C_A^4/8),
+   verified directly (WITHOUT reusing the determinant formula) against:
+     (a) brute-force flavor-factored canonical quantum Wick contractions of <Q_A^2>, <Q_A^4>, <Q_A^6>,
+     (b) explicit Williamson normal-mode integer-charge probability mass function P(Q_A = n),
+     (c) exact 3D antiperiodic cubic lattice covariance diagonalization + Williamson PMF (l=1,2).
 2. Exact conformal-map S^1_{2pi} x H^3 Wilson-surface log(R/a) coefficient for a 3D ball:
      s_ball^{XY}(theta) = theta^2 (2 pi - |theta|)^2 / (96 pi^4),   |theta| <= 2 pi,
    recovering C_2 = -1/(12 pi^2) = (-pi^2/3) C_{J,0} and Z_2 twist s_ball^{XY}(pi) = 1/96,
@@ -52,9 +56,10 @@ def arb_str(x, digits=30):
 
 
 def main():
-    # --- Part 1: Exact cumulant expansion of -ln(1 + 4 sin^2(theta/2) lam) ---
-    th, lam, q = sp.symbols("th lam q", real=True)
-    s2 = 4 * sp.sin(th / 2) ** 2
+    # --- Part 1: Exact cumulant expansion of -ln(1 + sin^2(theta/2) lam) ---
+    # With C_A = 4 X_A P_A - I_A, the factor of 4 is already absorbed inside C_A!
+    th, lam, q, om = sp.symbols("th lam q om", positive=True)
+    s2 = sp.sin(th / 2) ** 2
     g = -sp.log(1 + s2 * lam)
     g_ser = sp.series(g, th, 0, 10).removeO()
 
@@ -68,17 +73,120 @@ def main():
             k = m // 2
             c_m = sp.expand(((-1) ** k) * sp.factorial(m) * coeff)
             cum_exprs[f"C{m}"] = str(c_m)
-    assert sp.simplify(sp.sympify(cum_exprs["C2"], locals={"lam": lam}) - 2 * lam) == 0
-    assert sp.simplify(sp.sympify(cum_exprs["C4"], locals={"lam": lam}) - (2 * lam + 12 * lam**2)) == 0
-    assert sp.simplify(sp.sympify(cum_exprs["C6"], locals={"lam": lam}) - (2 * lam + 60 * lam**2 + 240 * lam**3)) == 0
-    assert sp.simplify(sp.sympify(cum_exprs["C8"], locals={"lam": lam}) - (2 * lam + 252 * lam**2 + 3360 * lam**3 + 10080 * lam**4)) == 0
+    assert sp.simplify(sp.sympify(cum_exprs["C2"], locals={"lam": lam}) - sp.Rational(1, 2) * lam) == 0
+    assert sp.simplify(sp.sympify(cum_exprs["C4"], locals={"lam": lam}) - (sp.Rational(1, 2) * lam + sp.Rational(3, 4) * lam**2)) == 0
+    assert sp.simplify(sp.sympify(cum_exprs["C6"], locals={"lam": lam}) - (sp.Rational(1, 2) * lam + sp.Rational(15, 4) * lam**2 + sp.Rational(15, 4) * lam**3)) == 0
+    assert sp.simplify(sp.sympify(cum_exprs["C8"], locals={"lam": lam}) - (sp.Rational(1, 2) * lam + sp.Rational(63, 4) * lam**2 + sp.Rational(105, 2) * lam**3 + sp.Rational(315, 8) * lam**4)) == 0
 
-    # Cross-check against exact single-mode two-mode squeezed state:
-    # <e^{i th (n_+ - n_-)}> = (1-q)^2 / ((1 - q e^{i th})(1 - q e^{-i th}))
-    lam_q = q / (1 - q) ** 2
+    # Cross-check against exact single-mode two-mode squeezed state AND covariance 4 X P - 1:
+    # X = (1/(2 om)) (1+q)/(1-q), P = (om/2) (1+q)/(1-q) => 4 X P - 1 = 4 q / (1 - q)^2
+    # <e^{i th (n_+ - n_-)}> = (1-q)^2 / ((1 - q e^{i th})(1 - q e^{-i th})) = 1 / (1 + sin^2(th/2) * (4 X P - 1))
+    X_q = (1 / (2 * om)) * (1 + q) / (1 - q)
+    P_q = (om / 2) * (1 + q) / (1 - q)
+    lam_q = sp.simplify(4 * X_q * P_q - 1)
+    assert sp.simplify(lam_q - 4 * q / (1 - q) ** 2) == 0
     cf_exact = (1 - q) ** 2 / ((1 - q * sp.exp(sp.I * th)) * (1 - q * sp.exp(-sp.I * th)))
     cf_det = 1 / (1 + s2 * lam_q)
     assert sp.simplify(sp.trigsimp(cf_exact.rewrite(sp.cos) - cf_det.rewrite(sp.cos))) == 0
+
+    # Non-determinant helper A: exact flavor-factored canonical quantum Wick contraction
+    # for Q_A = sum_{j in A} (phi_{1,j} pi_{2,j} - phi_{2,j} pi_{1,j})
+    # using ONLY <phi_i phi_j> = X_ij, <pi_i pi_j> = P_ij, <phi_i pi_j> = +(i/2) delta_ij, <pi_i phi_j> = -(i/2) delta_ij.
+    def wick_ordered(ops, XA, PA):
+        if not ops:
+            return 1.0 + 0.0j
+        k0, i0 = ops[0]
+        total = 0.0 + 0.0j
+        for p in range(1, len(ops)):
+            k1, i1 = ops[p]
+            if k0 == 0 and k1 == 0:
+                c = XA[i0, i1]
+            elif k0 == 1 and k1 == 1:
+                c = PA[i0, i1]
+            elif k0 == 0 and k1 == 1:
+                c = 0.5j if i0 == i1 else 0.0
+            else:
+                c = -0.5j if i0 == i1 else 0.0
+            if c != 0.0:
+                total += c * wick_ordered(ops[1:p] + ops[p + 1:], XA, PA)
+        return total
+
+    def wick_moment(order, XA, PA):
+        nA = XA.shape[0]
+        # Each term in Q_A is (flavor1_op, flavor2_op, sign): (+1, phi1, pi2) or (-1, phi2, pi1)
+        terms = []
+        for j in range(nA):
+            terms.append((1.0, (0, j), (1, j)))   # +phi_1(j) pi_2(j)
+            terms.append((-1.0, (1, j), (0, j)))  # -pi_1(j) phi_2(j)
+        # Recursively enumerate all tuples of length `order` (flavor-split pruning for speed)
+        total = 0.0 + 0.0j
+        ops1 = []
+        ops2 = []
+        def rec(depth, sgn):
+            nonlocal total
+            if depth == order:
+                total += sgn * wick_ordered(ops1, XA, PA) * wick_ordered(ops2, XA, PA)
+                return
+            for ts, o1, o2 in terms:
+                ops1.append(o1)
+                ops2.append(o2)
+                rec(depth + 1, sgn * ts)
+                ops1.pop()
+                ops2.pop()
+        rec(0, 1.0)
+        assert abs(total.imag) < 1e-12, f"Imaginary moment {total}"
+        return float(total.real)
+
+    # Non-determinant helper B: explicit Williamson normal-mode integer-charge PMF P(Q_A = n)
+    def fock_pmf_cumulants(XA, PA, n_max=50):
+        # Symplectic eigenvalues nu_k >= 1/2 from M = XA^{1/2} PA XA^{1/2}
+        ex, vx = np.linalg.eigh(XA)
+        Xh = vx @ np.diag(np.sqrt(ex)) @ vx.T
+        M = Xh @ PA @ Xh
+        M = 0.5 * (M + M.T)
+        nu2 = np.maximum(np.linalg.eigvalsh(M), 0.25)
+        nus = np.sqrt(nu2)
+        qs = np.maximum((nus - 0.5) / (nus + 0.5), 0.0)
+        # Convolve exact discrete charge PMFs p_k(n) = sum_{n+-n-=n} (1-q_k)^2 q_k^{n_+ + n_-}
+        pmf = {0: 1.0}
+        for qk in qs:
+            if qk < 1e-16:
+                continue
+            # Analytic geometric sum for a single complex mode: p_k(n) = ((1-q_k)/(1+q_k)) * q_k^{|n|}
+            # Verify directly by truncated Fock double sum for |n| <= n_max!
+            pref = (1.0 - qk) ** 2
+            mode_p = {}
+            for dn in range(-n_max, n_max + 1):
+                s = 0.0
+                np_start = max(0, dn)
+                for np_v in range(np_start, n_max + 1):
+                    nm_v = np_v - dn
+                    if nm_v > n_max:
+                        break
+                    s += pref * (qk ** (np_v + nm_v))
+                if s > 0.0:
+                    mode_p[dn] = s
+            new_pmf = {}
+            for n0, p0 in pmf.items():
+                for n1, p1 in mode_p.items():
+                    v = p0 * p1
+                    if v > 1e-30:
+                        new_pmf[n0 + n1] = new_pmf.get(n0 + n1, 0.0) + v
+            pmf = new_pmf
+        norm = sum(pmf.values())
+        assert abs(norm - 1.0) < 1e-12, f"PMF normalization error: {norm}"
+        mu2 = sum((n ** 2) * p for n, p in pmf.items())
+        mu4 = sum((n ** 4) * p for n, p in pmf.items())
+        mu6 = sum((n ** 6) * p for n, p in pmf.items())
+        c2 = mu2
+        c4 = mu4 - 3.0 * mu2**2
+        c6 = mu6 - 15.0 * mu4 * mu2 + 30.0 * mu2**3
+        lnz_pi = math.log(sum(((-1.0) ** n) * p for n, p in pmf.items()))
+        lnz_pi3 = math.log(sum(math.cos(math.pi * n / 3.0) * p for n, p in pmf.items()))
+        return {
+            "norm": norm, "C2": c2, "C4": c4, "C6": c6,
+            "lnZ_theta_pi": lnz_pi, "lnZ_theta_pi_over_3": lnz_pi3,
+        }
 
     # Exact bipartite Gaussian formula check on 4-site 1D harmonic ring (L=4, subsystem A={0,1})
     # H = 1/2 sum (pi_j^2 + m^2 phi_j^2 + (phi_{j+1}-phi_j)^2)
@@ -93,40 +201,59 @@ def main():
     evals, evecs = np.linalg.eigh(Lap)
     K_mat = evecs @ np.diag(np.sqrt(evals)) @ evecs.T
     Ki_mat = evecs @ np.diag(1.0 / np.sqrt(evals)) @ evecs.T
+    X_ring = 0.5 * Ki_mat
+    P_ring = 0.5 * K_mat
     A_idx = [0, 1]
     Ac_idx = [2, 3]
-    C_A = Ki_mat[np.ix_(A_idx, A_idx)] @ K_mat[np.ix_(A_idx, A_idx)] - np.eye(len(A_idx))
-    C_A_cross = -(Ki_mat[np.ix_(A_idx, Ac_idx)] @ K_mat[np.ix_(Ac_idx, A_idx)])
+    XA_ring = X_ring[np.ix_(A_idx, A_idx)]
+    PA_ring = P_ring[np.ix_(A_idx, A_idx)]
+    C_A = 4.0 * XA_ring @ PA_ring - np.eye(len(A_idx))
+    C_A_cross = -4.0 * (X_ring[np.ix_(A_idx, Ac_idx)] @ P_ring[np.ix_(Ac_idx, A_idx)])
     assert np.max(np.abs(C_A - C_A_cross)) < 1e-13
     lam_eigs = np.linalg.eigvals(C_A).real
     assert np.all(lam_eigs >= -1e-13)
-    # Verify C_2 directly from Wick contraction S(i,j) = -2 Ki[i,j] K[i,j] for i != j
-    C2_wick = 0.0
+
+    # Independent check 1: cross-boundary 2-point Wick contraction C2 = -2 sum_{i in A, j in Ac} X_ij P_ij
+    C2_wick_cross = 0.0
     for i in A_idx:
         for j in Ac_idx:
-            C2_wick += -2.0 * Ki_mat[i, j] * K_mat[i, j]
-    C2_det = 2.0 * float(np.sum(lam_eigs))
-    assert abs(C2_wick - C2_det) < 1e-13
-    # Verify C_4 directly via 4-point Wick trace of rho = phi_1 pi_2 - phi_2 pi_1!
-    # For a single real scalar covariance X = Ki/2, P = K/2, the generating function of Q_A = sum_{j in A} (x1_j p2_j - x2_j p1_j)
-    # equals det(I + 4 sin^2(th/2) C_A)^{-1}. Check via numerical 4th finite difference of ln Z(th) AND trace formula:
-    def lnZ_ring(theta):
-        return -float(np.sum(np.log(1.0 + 4.0 * math.sin(theta / 2.0) ** 2 * lam_eigs)))
-    C4_trace = float(np.sum(2.0 * lam_eigs + 12.0 * lam_eigs**2))
-    # Direct 4-point Wick contraction:
-    # sum_{i1,i2,i3,i4 in A} <rho_1 rho_2 rho_3 rho_4>_c, where <phi_a(i) pi_b(j)> = (i/2) delta_ab delta_ij
-    # SymPy-exact cyclic sum check via 2-field Wick!
-    # Compare with exact 8-point Cauchy derivative of -log det(I + 4 sin^2(th/2) C_A) on complex circle |th|=0.2:
+            C2_wick_cross += -2.0 * X_ring[i, j] * P_ring[i, j]
+    # Independent check 2: brute-force canonical quantum Wick contractions of <Q_A^2>, <Q_A^4>, <Q_A^6>
+    mu2_w = wick_moment(2, XA_ring, PA_ring)
+    mu4_w = wick_moment(4, XA_ring, PA_ring)
+    mu6_w = wick_moment(6, XA_ring, PA_ring)
+    C2_wick = mu2_w
+    C4_wick = mu4_w - 3.0 * mu2_w**2
+    C6_wick = mu6_w - 15.0 * mu4_w * mu2_w + 30.0 * mu2_w**3
+    # Independent check 3: explicit Fock-space integer-charge PMF P(Q_A = n)
+    pmf_ring = fock_pmf_cumulants(XA_ring, PA_ring, n_max=50)
+
+    # Corrected determinant formula: -Tr ln[I + sin^2(theta/2) C_A]
+    C2_det = 0.5 * float(np.sum(lam_eigs))
+    C4_trace = float(np.sum(0.5 * lam_eigs + 0.75 * lam_eigs**2))
+    C6_trace = float(np.sum(0.5 * lam_eigs + 3.75 * lam_eigs**2 + 3.75 * lam_eigs**3))
+    lnZ_pi_det = -float(np.sum(np.log(1.0 + lam_eigs)))
+    lnZ_pi3_det = -float(np.sum(np.log(1.0 + (math.sin(math.pi / 6.0) ** 2) * lam_eigs)))
+
+    # 64-point Cauchy derivative of corrected -log det(I + sin^2(th/2) C_A) on |th|=0.2
     r_c = 0.2
     n_c = 64
     f_vals = np.array([
-        -np.sum(np.log(1.0 + 4.0 * np.sin((r_c * np.exp(2j * np.pi * k / n_c)) / 2.0) ** 2 * lam_eigs))
+        -np.sum(np.log(1.0 + np.sin((r_c * np.exp(2j * np.pi * k / n_c)) / 2.0) ** 2 * lam_eigs))
         for k in range(n_c)
     ])
     C2_cauchy = (2.0 / r_c**2) * float(np.real(np.mean(f_vals * np.exp(-2j * 2 * np.pi * np.arange(n_c) / n_c)))) * (-1.0)
     C4_cauchy = (24.0 / r_c**4) * float(np.real(np.mean(f_vals * np.exp(-4j * 2 * np.pi * np.arange(n_c) / n_c))))
-    C6_trace = float(np.sum(2.0 * lam_eigs + 60.0 * lam_eigs**2 + 240.0 * lam_eigs**3))
     C6_cauchy = (720.0 / r_c**6) * float(np.real(np.mean(f_vals * np.exp(-6j * 2 * np.pi * np.arange(n_c) / n_c)))) * (-1.0)
+    assert abs(C2_wick_cross - C2_det) < 1e-13
+    assert abs(C2_wick - C2_det) < 1e-13
+    assert abs(C4_wick - C4_trace) < 1e-13
+    assert abs(C6_wick - C6_trace) < 1e-12
+    assert abs(pmf_ring["C2"] - C2_det) < 1e-13
+    assert abs(pmf_ring["C4"] - C4_trace) < 1e-12
+    assert abs(pmf_ring["C6"] - C6_trace) < 1e-11
+    assert abs(pmf_ring["lnZ_theta_pi"] - lnZ_pi_det) < 1e-13
+    assert abs(pmf_ring["lnZ_theta_pi_over_3"] - lnZ_pi3_det) < 1e-13
     assert abs(C2_cauchy - C2_det) < 1e-11
     assert abs(C4_cauchy - C4_trace) < 1e-9
     assert abs(C6_cauchy - C6_trace) < 1e-6
@@ -456,19 +583,19 @@ def main():
         dx = (coords[:, None, 0] - coords[None, :, 0]) % L_lat
         dy = (coords[:, None, 1] - coords[None, :, 1]) % L_lat
         dz = (coords[:, None, 2] - coords[None, :, 2]) % L_lat
-        KA = K_arr[dx, dy, dz] * sgn
-        KiA = Ki_arr[dx, dy, dz] * sgn
-        CA = KiA @ KA - np.eye(len(coords))
+        XA = 0.5 * (Ki_arr[dx, dy, dz] * sgn)
+        PA = 0.5 * (K_arr[dx, dy, dz] * sgn)
+        CA = 4.0 * (XA @ PA) - np.eye(len(coords))
         eigs = np.linalg.eigvals(CA).real
         eigs = np.maximum(eigs, 0.0)
         s1 = float(np.sum(eigs))
         s2_t = float(np.sum(eigs**2))
         s3 = float(np.sum(eigs**3))
-        C2 = 2.0 * s1
-        C4 = 2.0 * s1 + 12.0 * s2_t
-        C6 = 2.0 * s1 + 60.0 * s2_t + 240.0 * s3
-        lnZ_pi = -float(np.sum(np.log(1.0 + 4.0 * eigs)))
-        return {
+        C2 = 0.5 * s1
+        C4 = 0.5 * s1 + 0.75 * s2_t
+        C6 = 0.5 * s1 + 3.75 * s2_t + 3.75 * s3
+        lnZ_pi = -float(np.sum(np.log(1.0 + eigs)))
+        out_row = {
             "l": l_side,
             "n_sites": l_side**3,
             "C2": round(C2, 12),
@@ -480,6 +607,27 @@ def main():
             "lnZ_theta_pi": round(lnZ_pi, 12),
             "min_eig": float(np.min(np.linalg.eigvals(CA).real)),
         }
+        # Independent non-determinant verification:
+        # 1) Single-site (l=1) direct Wick contractions of <Q^2>, <Q^4>, <Q^6>
+        if l_side == 1:
+            m2 = wick_moment(2, XA, PA)
+            m4 = wick_moment(4, XA, PA)
+            m6 = wick_moment(6, XA, PA)
+            assert abs(m2 - C2) < 1e-13
+            assert abs((m4 - 3.0 * m2**2) - C4) < 1e-12
+            assert abs((m6 - 15.0 * m4 * m2 + 30.0 * m2**3) - C6) < 1e-11
+            out_row["wick_C2_err"] = float(abs(m2 - C2))
+            out_row["wick_C4_err"] = float(abs((m4 - 3.0 * m2**2) - C4))
+        # 2) Explicit Williamson integer-charge PMF for l=1,2 (no determinant formula!)
+        if l_side in (1, 2):
+            pmf_c = fock_pmf_cumulants(XA, PA, n_max=45)
+            assert abs(pmf_c["C2"] - C2) < 1e-12
+            assert abs(pmf_c["C4"] - C4) < 1e-11
+            assert abs(pmf_c["C6"] - C6) < 1e-10
+            assert abs(pmf_c["lnZ_theta_pi"] - lnZ_pi) < 1e-12
+            out_row["pmf_C4_err"] = float(abs(pmf_c["C4"] - C4))
+            out_row["pmf_lnZ_pi_err"] = float(abs(pmf_c["lnZ_theta_pi"] - lnZ_pi))
+        return out_row
 
     lat_crit = [cube_cumulants(l_s, K_3d, Ki_3d) for l_s in (1, 2, 3, 4)]
     lat_gap = [cube_cumulants(l_s, K_3d_m, Ki_3d_m) for l_s in (1, 2, 3, 4)]
@@ -505,23 +653,41 @@ def main():
         tv = math.pi * k_t / 12.0
         theta_profile.append({
             "theta": round(tv, 12),
-            "lnZ_cube_l3": round(-float(np.sum(np.log(1.0 + 4.0 * math.sin(tv / 2.0) ** 2 * eigs_c3))), 12),
-            "gaussian_approx": round(-float(tv * tv * np.sum(eigs_c3)), 12),
+            "lnZ_cube_l3": round(-float(np.sum(np.log(1.0 + math.sin(tv / 2.0) ** 2 * eigs_c3))), 12),
+            "gaussian_approx": round(-0.25 * float(tv * tv * np.sum(eigs_c3)), 12),
         })
 
     # --- Part 5: Check exact ratio of C_4^{lat}/l^2 vs C_2^{lat}/l^2 (demonstrating area-law C_4 dominance!) ---
     result = {
         "theorem": "T1_full_counting_statistics_wilson_surface",
+        "generating_function_formula": "ln <exp(i theta Q_A)> = -Tr ln[I_A + sin^2(theta/2) C_A], C_A = 4 X_A P_A - I_A",
         "cumulant_polynomials_in_CA_eigenvalue_lam": cum_exprs,
         "ring_L4_check": {
-            "C2_wick": round(C2_wick, 14),
+            "C2_wick_cross": round(C2_wick_cross, 14),
+            "C2_wick_direct": round(C2_wick, 14),
+            "C2_fock_pmf": round(pmf_ring["C2"], 14),
             "C2_det": round(C2_det, 14),
             "C2_cauchy": round(C2_cauchy, 14),
+            "C4_wick_direct": round(C4_wick, 14),
+            "C4_fock_pmf": round(pmf_ring["C4"], 14),
             "C4_trace": round(C4_trace, 14),
             "C4_cauchy": round(C4_cauchy, 14),
+            "C6_wick_direct": round(C6_wick, 14),
+            "C6_fock_pmf": round(pmf_ring["C6"], 14),
             "C6_trace": round(C6_trace, 14),
             "C6_cauchy": round(C6_cauchy, 14),
-            "max_err": float(max(abs(C2_wick - C2_det), abs(C2_cauchy - C2_det), abs(C4_cauchy - C4_trace))),
+            "lnZ_pi_fock_pmf": round(pmf_ring["lnZ_theta_pi"], 14),
+            "lnZ_pi_det": round(lnZ_pi_det, 14),
+            "lnZ_pi_over_3_fock_pmf": round(pmf_ring["lnZ_theta_pi_over_3"], 14),
+            "lnZ_pi_over_3_det": round(lnZ_pi3_det, 14),
+            "pmf_norm_err": float(abs(pmf_ring["norm"] - 1.0)),
+            "max_err": float(max(
+                abs(C2_wick_cross - C2_det), abs(C2_wick - C2_det),
+                abs(C4_wick - C4_trace), abs(C6_wick - C6_trace),
+                abs(pmf_ring["C2"] - C2_det), abs(pmf_ring["C4"] - C4_trace),
+                abs(pmf_ring["C6"] - C6_trace), abs(pmf_ring["lnZ_theta_pi"] - lnZ_pi_det),
+                abs(C2_cauchy - C2_det), abs(C4_cauchy - C4_trace),
+            )),
         },
         "continuum_CJ0": CJ0_arb.str(30),
         "ball_wilson_surface": {
