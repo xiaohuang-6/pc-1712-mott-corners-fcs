@@ -1,0 +1,249 @@
+{
+  "checked_by_calculation": [
+    {
+      "computed_value": 0.004582216465746053,
+      "flagged": false,
+      "id": "AUD-01",
+      "location": "p. 3, below Eq. (13)",
+      "note": "Consistent rounding to 2 sig figs (exact 0.00458222).",
+      "printed_claim": "f_3(pi/4, pi/2, pi/2) C_J = (1 + pi/4)/(4 pi^4) = 0.0046",
+      "printed_numeric": 0.0046,
+      "rel_err": 0.003865985707379787,
+      "source": "arXiv:2605.13971v1",
+      "tolerance": 0.02
+    },
+    {
+      "computed_value": 19.739208802178716,
+      "flagged": true,
+      "id": "AUD-02",
+      "location": "SM Appendix B, Eq. (B3), p. 3",
+      "note": "Inverted formula typo in SM Eq. (B3); true S^d area is 2 pi^((d+1)/2)/Gamma((d+1)/2) = 2 pi^2 at d=3, required for C_{J,0}=1/(4 pi^4).",
+      "printed_claim": "Omega_d = Gamma((d+1)/2) / (2 pi^((d+1)/2))  [gives 1/(2 pi^2) at d=3]",
+      "printed_numeric": 0.05066059182116889,
+      "rel_err": 388.63636413600966,
+      "source": "arXiv:2510.25840v2",
+      "tolerance": 1e-06
+    },
+    {
+      "computed_value": 0.030991735537190084,
+      "flagged": false,
+      "id": "AUD-03",
+      "location": "SM Appendix B, Eq. (B12), p. 4",
+      "note": "Exact match for O(N) 2-loop current central charge shift.",
+      "printed_claim": "3(N+2)/(4(N+8)^2) = 15/484 for O(3) and 3/100 for O(2)",
+      "printed_numeric": 0.030991735537190084,
+      "rel_err": 0.0,
+      "source": "arXiv:2510.25840v2",
+      "tolerance": 1e-12
+    },
+    {
+      "computed_value": -0.067939556,
+      "flagged": true,
+      "id": "AUD-04",
+      "location": "SM Appendix C, Eq. (C13), p. 6",
+      "note": "FLAG: Exact flat-limit trihedral Eq. (3) gives D_3/delta ~ -0.0679 (cap -sqrt(3)*pi/16 + strip), opposite sign and ~32.6x smaller magnitude than C_D = theta^2 C_J plugged into SM Eq. (C13). Also note I_same typo in Eq. (C11) label (should be I_diff).",
+      "printed_claim": "delta^(2)<X_M> = -C_D (21/(16 sqrt(3)) + pi/9)(2pi/3 - phi) log l  [implies D_3/delta = +2.213676 for C_D = theta^2 C_J]",
+      "printed_numeric": 2.213676157,
+      "rel_err": 1.0306908288211734,
+      "source": "arXiv:2510.25840v2",
+      "tolerance": 0.05
+    },
+    {
+      "computed_value": -0.008443431970194815,
+      "flagged": true,
+      "id": "AUD-05",
+      "location": "Sec. V.B, Eq. (77), p. 12",
+      "note": "FLAG: Exact magnitude match, opposite sign to Var Q_A = -int_{AxA^c} (uses +int_{A^2} of Eq. (D18)).",
+      "printed_claim": "b_Hei(sphere) = +q_e/(12 pi^2)",
+      "printed_numeric": 0.008443431970194815,
+      "rel_err": 2.0,
+      "source": "arXiv:1809.08252",
+      "tolerance": 1e-06
+    },
+    {
+      "computed_value": -0.0015831434944115277,
+      "flagged": true,
+      "id": "AUD-06",
+      "location": "Sec. V.B, Eq. (78), p. 12",
+      "note": "FLAG: Exact magnitude match, opposite sign to Var Q_A (matches +int_{A^2} convention of Eq. (77)).",
+      "printed_claim": "b_Hei(cylinder) = +q_e l/(64 pi^2 R)",
+      "printed_numeric": 0.0015831434944115277,
+      "rel_err": 2.0,
+      "source": "arXiv:1809.08252",
+      "tolerance": 1e-06
+    },
+    {
+      "computed_value": 0.002566495563671084,
+      "flagged": true,
+      "id": "AUD-07",
+      "location": "Sec. V.B, Eq. (79), p. 12",
+      "note": "FLAG: Infinite wedge has 0 ln(L_w/eps) per unit length; capped W_3 (Wu Eq. (E13)) is +q_e/(4 pi^4)[1+(pi/2-psi)cot psi]. Eq. (79) omits q_e, differs by -12x at psi=pi/2, and uses (pi-psi) instead of (pi/2-psi).",
+      "printed_claim": "b_Hei(infinite wedge, psi=pi/2) = -1/(48 pi^4)",
+      "printed_numeric": -0.0002138746303059236,
+      "rel_err": 13.000000000000004,
+      "source": "arXiv:1809.08252",
+      "tolerance": 1e-06
+    },
+    {
+      "computed_value": -0.0005597257502448792,
+      "flagged": false,
+      "id": "AUD-08",
+      "location": "Sec. V.B, Eq. (80), p. 12",
+      "note": "Exact sign and magnitude match to Var Q_A (internal sign switch relative to Eqs. (77)-(78) and (81)!).",
+      "printed_claim": "cone coeff = -q_e cos(psi) cot(psi)/(128 pi^2) log^2 l",
+      "printed_numeric": -0.0005597257502448793,
+      "rel_err": 1.9370239300428243e-16,
+      "source": "arXiv:1809.08252",
+      "tolerance": 1e-12
+    },
+    {
+      "computed_value": 0.0025664955636710844,
+      "flagged": true,
+      "id": "AUD-09",
+      "location": "Sec. V.C, Eq. (81), p. 12",
+      "note": "FLAG: Exact magnitude match, opposite sign to Var Q_A / Wu Eq. (12) and omits q_e.",
+      "printed_claim": "parallelepiped (cube, psi=pi/2) = -1/(4 pi^4)",
+      "printed_numeric": -0.0025664955636710844,
+      "rel_err": 2.0,
+      "source": "arXiv:1809.08252",
+      "tolerance": 1e-06
+    },
+    {
+      "computed_value": 3.141592653589793,
+      "flagged": true,
+      "id": "AUD-10",
+      "location": "p. 2, col. 2, below Eq. (1)",
+      "note": "FLAG: Spin-summed exact 3D spherical Lindhard is 2[1 - x arctan(1/x)] = 2 - pi x + 2 x^2 + ...; slope is pi, not 1 (the text carries over the 2D coefficient, missing pi and spin factor 2).",
+      "printed_claim": "pi_f(q, i omega_n) -> 2 - |omega_n|/(v_F q)  [spin-summed slope 1]",
+      "printed_numeric": 1.0,
+      "rel_err": 2.141592653589793,
+      "source": "arXiv:0811.2218v2",
+      "tolerance": 0.05
+    },
+    {
+      "computed_value": 3.959443713158816,
+      "flagged": false,
+      "id": "AUD-11",
+      "location": "proof.md Sec. 4 & output.txt",
+      "note": "Matches exact closed form to 4e-6 (quadrature convergence residual).",
+      "printed_claim": "right simplex D_3 = 3.95943275 (order 384 quadrature)",
+      "printed_numeric": 3.95943275,
+      "rel_err": 2.7688710752518365e-06,
+      "source": "Physics Commons #9781",
+      "tolerance": 0.0001
+    },
+    {
+      "computed_value": 2.767248353,
+      "flagged": false,
+      "id": "AUD-12",
+      "location": "proof.md Sec. 2 (unnumbered)",
+      "note": "Independent general-vertex verification confirms #9781's exact formula.",
+      "printed_claim": "regular tetrahedron D_3 = 1/2 + 5 sqrt(3) pi / 12",
+      "printed_numeric": 2.767249205292772,
+      "rel_err": 3.079927787954218e-07,
+      "source": "Physics Commons #9781",
+      "tolerance": 0.0001
+    },
+    {
+      "computed_value": 1.0,
+      "flagged": false,
+      "id": "AUD-13",
+      "location": "Appendix A.1.2, Eqs. (A.23)-(A.25), pp. 34-35",
+      "note": "80-dps Plancherel integral reproduces exact Bernoulli polynomials and Belin Eqs. (A.24)-(A.25) to < 1e-60.",
+      "printed_claim": "4D free complex scalar & Dirac charged Renyi on S^1 x H^3",
+      "printed_numeric": 1.0,
+      "rel_err": 0.0,
+      "source": "arXiv:1310.4180v2",
+      "tolerance": 1e-50
+    },
+    {
+      "computed_value": -0.0021108579925487037,
+      "flagged": false,
+      "id": "AUD-14",
+      "location": "SM Eq. (B7), p. 12",
+      "note": "Exact agreement with -(1/(48 pi^2)) |k|^3.",
+      "printed_claim": "S(k) = -(pi^2/12) C_J |k|^3 for d=3 CFT",
+      "printed_numeric": -0.002110857992548704,
+      "rel_err": 2.0545241343808464e-16,
+      "source": "arXiv:2605.13971v1",
+      "tolerance": 1e-14
+    },
+    {
+      "computed_value": 0.999988815,
+      "flagged": false,
+      "id": "AUD-15",
+      "location": "Main Eq. (4) & SM Eq. (A11)",
+      "note": "Exact match to universal log coefficient +1 (power-law coefficients depend on regulator A7).",
+      "printed_claim": "Cube universal log coeff = +1 * C_J",
+      "printed_numeric": 1.0,
+      "rel_err": 1.1184999999969136e-05,
+      "source": "arXiv:2510.25840v2",
+      "tolerance": 0.0001
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "note": "Card source 1: Summary & discussion poses PC-1712 (3D Mott transition, Wilson surface, corners, cones, trihedral vertices).",
+      "source": "arXiv:2404.04331 (PRX 15, 031035; DOI 10.1103/dflw-rksw)"
+    },
+    {
+      "id": "MAN-02",
+      "note": "Card source 2: Parallelotope formula Eqs. (9)-(12), wedge quantum metric Eq. (16), capped wedge Eq. (E13), QMC on 3D O(3) CD/DC models; cites Tam et al. arXiv:2605.13951 as Ref. [79].",
+      "source": "arXiv:2605.13971v1"
+    },
+    {
+      "id": "MAN-03",
+      "note": "Companion 3D metal paper (Tam, Sheffer, Wu, Haldane, Ryu, May 2026): Fermi surface geometry from sphere/ellipsoid log terms; no Mott transition or corner FCS.",
+      "source": "arXiv:2605.13951v1"
+    },
+    {
+      "id": "MAN-04",
+      "note": "14-page PDF with SM Appendices A-C visually inspected: cubic disorder operator at (3+1)D O(3) QCP, dual 2-form Wilson surface Eq. (A4), 2-loop RG Eqs. (B1)-(B13), flat-limit Eq. (C13).",
+      "source": "arXiv:2510.25840v2"
+    },
+    {
+      "id": "MAN-05",
+      "note": "Citing paper of 2510.25840 (July 2026): boundary criticality log corrections in 3D O(3) QCP; no corner/Mott charge fluctuation calculation.",
+      "source": "arXiv:2607.12029"
+    },
+    {
+      "id": "MAN-06",
+      "note": "Estienne, Stephan, Witczak-Krempa: universal 3D CFT cone law cos^2(theta/2)/sin(theta/2) (log|dA|)^2.",
+      "source": "arXiv:2102.06223 (Nat. Commun. 13, 287)"
+    },
+    {
+      "id": "MAN-07",
+      "note": "Berthiere, Estienne, Stephan, Witczak-Krempa: 2D corner full-counting statistics; no 3D Mott or H^3 scalar-boson cusp calculation.",
+      "source": "arXiv:2211.05159 (PRB 108, L201109)"
+    },
+    {
+      "id": "MAN-08",
+      "note": "Podolsky, Paramekanti, Kim, Senthil: 3D slave-rotor Mott transition action Eq. (1), z=1 boson, z=3 Landau-damped gauge field, T* ~ |U-Uc|^{1/2}, T** ~ |U-Uc|^{3/2}.",
+      "source": "arXiv:0811.2218v2 (PRL 102, 186401)"
+    },
+    {
+      "id": "MAN-09",
+      "note": "Belin et al.: charged Renyi entropies on S^1 x H^3; visually inspected pp. 34-36 (Eqs. (A.19)-(A.25)), noting non-analytic |mu_E|^3 for bosons vs analytic polynomial for Dirac.",
+      "source": "arXiv:1310.4180v2 (JHEP 12 (2013) 059)"
+    },
+    {
+      "id": "MAN-10",
+      "note": "Herviou, Le Hur, Mora: visually inspected p. 12 (Eqs. (77)-(81)) and pp. 17-18 (App. D3, Eqs. (D16)-(D18)).",
+      "source": "arXiv:1809.08252 (PRB 99, 075133)"
+    },
+    {
+      "id": "MAN-11",
+      "note": "Qingyun Qian: longitudinal gauge screening of C_J=1/(4 pi^4), trihedral Eq. (3), regular tetrahedron 1/2+5 sqrt(3) pi/12, smooth conical tip -(C pi/64)(oint kg^2 dt) ell^2. Credited explicitly; zero overlap in our Theorems 1-5.",
+      "source": "OpenRSI Physics Commons #9781 (accepted 2026-12-27)"
+    },
+    {
+      "id": "MAN-12",
+      "note": "Verified Phys. Rev. X 15, 031035 (Aug 2025), Xiao-Chuan Wu, Bipartite Fluctuations of Critical Fermi Surfaces.",
+      "source": "Crossref DOI 10.1103/dflw-rksw"
+    }
+  ],
+  "n_checked_by_calculation": 15,
+  "n_flagged": 7,
+  "n_manual_reading_only": 12
+}

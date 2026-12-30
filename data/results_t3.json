@@ -1,0 +1,202 @@
+{
+  "coulomb_rpa": {
+    "VX_b_formula": "(alpha_b / (6*pi)) * ln(Lambda / sqrt(q^2 + w^2/c^2))",
+    "cone_leading_lnL_Var_eQ": "-(3 * eps_0 * c / 8) * (cos^2 alpha / sin alpha) * ln(L/a)",
+    "cone_subleading_lnlnL_Var_eQ": "+(9 * pi^2 * eps_0^2 * c^2 / e^2) * (cos^2 alpha / sin alpha) * ln ln(L/a)",
+    "coulomb_freq_integral_checks": [
+      {
+        "ln_inv_q": "6.907755279",
+        "pred_pow1": "0.5914445670047579",
+        "pred_pow2": "0.3498066758394456",
+        "q": "1e-3",
+        "ratio_bare": "0.4027089602841162",
+        "ratio_times_1pgT_sq": "1.151232918347595"
+      },
+      {
+        "ln_inv_q": "13.81551056",
+        "pred_pow1": "0.4198944203048314",
+        "pred_pow2": "0.1763113242031304",
+        "q": "1e-6",
+        "ratio_bare": "0.1945741293445418",
+        "ratio_times_1pgT_sq": "1.103582712136916"
+      },
+      {
+        "ln_inv_q": "23.02585093",
+        "pred_pow1": "0.3027931065641139",
+        "pred_pow2": "0.09168366538274682",
+        "q": "1e-10",
+        "ratio_bare": "0.09825858049776873",
+        "ratio_times_1pgT_sq": "1.071713048203014"
+      },
+      {
+        "ln_inv_q": "34.53877639",
+        "pred_pow1": "0.2245234559506819",
+        "pred_pow2": "0.0504107822720378",
+        "q": "1e-15",
+        "ratio_bare": "0.05302387050081796",
+        "ratio_times_1pgT_sq": "1.051835899206619"
+      },
+      {
+        "ln_inv_q": "46.05170186",
+        "pred_pow1": "0.1784067150181842",
+        "pred_pow2": "0.0318289559635796",
+        "q": "1e-20",
+        "ratio_bare": "0.03312112161927662",
+        "ratio_times_1pgT_sq": "1.040597173755105"
+      }
+    ],
+    "sphere_saturation_Var_eQ": "-2 * eps_0 * c  [charge-independent finite constant!]",
+    "spinon_decoupling_under_coulomb_checks": [
+      {
+        "q": "1e-2",
+        "ratio_with_spinon_over_bare_coul": "0.9994739439958937"
+      },
+      {
+        "q": "1e-4",
+        "ratio_with_spinon_over_bare_coul": "0.999990906801801"
+      },
+      {
+        "q": "1e-6",
+        "ratio_with_spinon_over_bare_coul": "0.9999998566706955"
+      }
+    ],
+    "structure_factor_asymptotic": "S_e^{Coul}(q) ~ -(|q|^3 / (48*pi^2)) / [1 + (alpha_b/(6*pi))*ln(Lambda/|q|)]^2",
+    "vertex_saturation_Var_eQ": "+(6 * eps_0 * c / pi^2) * D_3  [charge-independent finite constant, NO ln(L/a)!]"
+  },
+  "finite_temperature_crossover": {
+    "Phi_T_exact": "x^4 * cosh(x)^2 / sinh(x)^4, x = pi * T * r / c",
+    "Phi_T_large_x": "4 * x^4 * exp(-2*x)",
+    "Phi_T_small_x": "1 + x^2/3 - 4*x^4/45 + x^6/945 + O(x^8)",
+    "image_sum_abs_err": "6.5888737e-83",
+    "table": [
+      {
+        "Phi_T": "1.0033244455413163098",
+        "Y3_over_CJ_minus_ln_1_over_piTa": "-2.3009206483683973031",
+        "x_pi_T_r_over_c": "0.1"
+      },
+      {
+        "Phi_T": "1.077808265623442718",
+        "Y3_over_CJ_minus_ln_1_over_piTa": "-0.65286487389337955812",
+        "x_pi_T_r_over_c": "0.5"
+      },
+      {
+        "Phi_T": "1.2483269498476027881",
+        "Y3_over_CJ_minus_ln_1_over_piTa": "0.14499663584219142338",
+        "x_pi_T_r_over_c": "1.0"
+      },
+      {
+        "Phi_T": "1.3628883309267431975",
+        "Y3_over_CJ_minus_ln_1_over_piTa": "0.67720885892032389567",
+        "x_pi_T_r_over_c": "1.5"
+      },
+      {
+        "Phi_T": "1.3088183751999957848",
+        "Y3_over_CJ_minus_ln_1_over_piTa": "1.0663395560848903568",
+        "x_pi_T_r_over_c": "2.0"
+      },
+      {
+        "Phi_T": "0.11353074615588697736",
+        "Y3_over_CJ_minus_ln_1_over_piTa": "1.7257087260829081924",
+        "x_pi_T_r_over_c": "5.0"
+      },
+      {
+        "Phi_T": "0.000082446145917147341044",
+        "Y3_over_CJ_minus_ln_1_over_piTa": "1.7412097987734869513",
+        "x_pi_T_r_over_c": "10.0"
+      }
+    ],
+    "thermal_cone_c1_const": "-0.937448752104390566600324661174",
+    "thermal_corner_sat_const": "1.74121460435318516661597029263"
+  },
+  "metallic_fl_crossover": {
+    "Ioffe_Larkin_limit_large_rho_s": "N_0 / 4 (Widom Fermi-surface limit)",
+    "Ioffe_Larkin_limit_small_rho_s": "rho_s / 2 (Goldstone-limited)",
+    "table": [
+      {
+        "S_over_N0_k": "0.236745169862393457",
+        "fermi_surface_limit_1_over_4": "0.25",
+        "goldstone_limit_rho_over_2": "5.0",
+        "rho_s_over_N0": "10.0"
+      },
+      {
+        "S_over_N0_k": "0.162401513034186792",
+        "fermi_surface_limit_1_over_4": "0.25",
+        "goldstone_limit_rho_over_2": "0.5",
+        "rho_s_over_N0": "1.0"
+      },
+      {
+        "S_over_N0_k": "0.0698379344054801699",
+        "fermi_surface_limit_1_over_4": "0.25",
+        "goldstone_limit_rho_over_2": "0.1",
+        "rho_s_over_N0": "0.2"
+      },
+      {
+        "S_over_N0_k": "0.0225237342062719167",
+        "fermi_surface_limit_1_over_4": "0.25",
+        "goldstone_limit_rho_over_2": "0.025",
+        "rho_s_over_N0": "0.05"
+      },
+      {
+        "S_over_N0_k": "0.00489174174825997673",
+        "fermi_surface_limit_1_over_4": "0.25",
+        "goldstone_limit_rho_over_2": "0.005",
+        "rho_s_over_N0": "0.01"
+      },
+      {
+        "S_over_N0_k": "0.000498894149755202747",
+        "fermi_surface_limit_1_over_4": "0.25",
+        "goldstone_limit_rho_over_2": "0.0005",
+        "rho_s_over_N0": "0.001"
+      }
+    ]
+  },
+  "mott_insulator_crossover": {
+    "S_ratio_formula": "(z^3 / 2) * K_1(z) * K_2(z), z = m_b r",
+    "saturation_const_Y3_over_CJ_minus_ln_xi_over_a": "-0.134068484341587551189279968624",
+    "table": [
+      {
+        "Delta_Y3_minus_crit_over_CJ": "-0.00978721337442251175",
+        "L_over_xi": "0.1",
+        "S_ratio_at_L_over_xi": "0.982940550375845178",
+        "Y3_over_CJ_minus_ln_xi_over_a": "-2.3123723063684682"
+      },
+      {
+        "Delta_Y3_minus_crit_over_CJ": "-0.0629984167522079943",
+        "L_over_xi": "0.3",
+        "S_ratio_at_L_over_xi": "0.897139922421950611",
+        "Y3_over_CJ_minus_ln_xi_over_a": "-1.26697122107814399"
+      },
+      {
+        "Delta_Y3_minus_crit_over_CJ": "-0.385543848165424283",
+        "L_over_xi": "1.0",
+        "S_ratio_at_L_over_xi": "0.489001140497112434",
+        "Y3_over_CJ_minus_ln_xi_over_a": "-0.385543848165424283"
+      },
+      {
+        "Delta_Y3_minus_crit_over_CJ": "-0.865456562396217847",
+        "L_over_xi": "2.0",
+        "S_ratio_at_L_over_xi": "0.141969327367702827",
+        "Y3_over_CJ_minus_ln_xi_over_a": "-0.172309381836272538"
+      },
+      {
+        "Delta_Y3_minus_crit_over_CJ": "-1.23866835313601717",
+        "L_over_xi": "3.0",
+        "S_ratio_at_L_over_xi": "0.0333455466053361281",
+        "Y3_over_CJ_minus_ln_xi_over_a": "-0.14005606446790748"
+      },
+      {
+        "Delta_Y3_minus_crit_over_CJ": "-1.74364910157981477",
+        "L_over_xi": "5.0",
+        "S_ratio_at_L_over_xi": "0.00134203906997548321",
+        "Y3_over_CJ_minus_ln_xi_over_a": "-0.134211189145714398"
+      },
+      {
+        "Delta_Y3_minus_crit_over_CJ": "-2.43665358776350879",
+        "L_over_xi": "10.0",
+        "S_ratio_at_L_over_xi": "2.00565852197766954e-7",
+        "Y3_over_CJ_minus_ln_xi_over_a": "-0.134068494769463108"
+      }
+    ]
+  },
+  "theorem": "T3_coulomb_screening_phase_crossover_finite_T"
+}

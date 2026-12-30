@@ -1,0 +1,104 @@
+{
+  "herviou_eqs_77_to_81_audit": [
+    {
+      "equation": "Herviou (77) sphere",
+      "has_qe": true,
+      "matches_magnitude": true,
+      "printed": "+q_e/(12 pi^2)",
+      "reference": "Liang et al. 2510.25840v2 SM Eq. (A13): -pi^2/3 C_J",
+      "sign_rel_to_Var_QA": -1,
+      "true_Var_QA": "-q_e/(12 pi^2)"
+    },
+    {
+      "equation": "Herviou (78) cylinder",
+      "has_qe": true,
+      "matches_magnitude": true,
+      "printed": "+q_e l/(64 pi^2 R)",
+      "reference": "Liang et al. 2510.25840v2 SM Eq. (A17): -pi^2 L/(16 R) C_J",
+      "sign_rel_to_Var_QA": -1,
+      "true_Var_QA": "-q_e l/(64 pi^2 R)"
+    },
+    {
+      "equation": "Herviou (79) infinite wedge",
+      "has_qe": false,
+      "matches_magnitude": false,
+      "printed": "-1/(48 pi^4) [1 + (pi-psi) cot psi]",
+      "reference": "Wu et al. 2605.13971 Eq. (E13); #9781 Sec. 2",
+      "sign_rel_to_Var_QA": null,
+      "true_Var_QA": "0 (per unit L_w); capped W_3 gives +q_e/(4 pi^4)[1+(pi/2-psi)cot psi]"
+    },
+    {
+      "equation": "Herviou (80) circular cone",
+      "has_qe": true,
+      "matches_magnitude": true,
+      "printed": "-q_e/(128 pi^2) cos(psi) cot(psi) log^2 l",
+      "reference": "Estienne et al. 2102.06223; #9781 Sec. 3",
+      "sign_rel_to_Var_QA": 1,
+      "true_Var_QA": "-q_e/(128 pi^2) cos(psi) cot(psi) log^2 l"
+    },
+    {
+      "equation": "Herviou (81) parallelepiped",
+      "has_qe": false,
+      "matches_magnitude": true,
+      "printed": "-1/(4 pi^4) [1 + (pi/2-psi) cot psi]",
+      "reference": "Wu et al. 2605.13971 Eq. (12); Liang et al. 2510.25840v2 SM Eq. (A11)",
+      "sign_rel_to_Var_QA": -1,
+      "true_Var_QA": "+q_e/(4 pi^4) [1 + (pi/2-psi) cot psi]"
+    }
+  ],
+  "infinite_wedge_radial_int_eps_inv_coeff": "3*pi/16",
+  "infinite_wedge_radial_int_ln_coeff": 0,
+  "internal_sign_inconsistency_in_herviou": true,
+  "notes": "Eqs. (77), (78), (81) carry the +int_{A^2} sign (opposite to Var Q_A = -int_{A x A^c}), whereas Eq. (80) carries the true Var Q_A sign (-); Eqs. (79) and (81) omit q_e; Eq. (79) also disagrees in both angle argument (pi-psi vs pi/2-psi) and factor (1/48 vs 1/4) with the L_w-independent capped wedge W_3 of Wu et al. Eq. (E13), while the periodic infinite wedge has identically zero ln(L_w/eps) per unit length.",
+  "sphere_D18_checks": [
+    {
+      "D18_asymp": "394828.4593061256990541864",
+      "D18_exact": "394828.4596262572350064617",
+      "R_over_eps": "34.0",
+      "diff_O_eps2_over_R2": "0.000320131536"
+    },
+    {
+      "D18_asymp": "10325555980.9789731666638",
+      "D18_exact": "10325555980.97897353677392",
+      "R_over_eps": "1000.0",
+      "diff_O_eps2_over_R2": "3.70110121e-7"
+    },
+    {
+      "D18_asymp": "10334438599692.68644641958",
+      "D18_exact": "10334438599692.68644642328",
+      "R_over_eps": "10000.0",
+      "diff_O_eps2_over_R2": "3.701101646e-9"
+    }
+  ],
+  "theorem": "T5_reconciliation_herviou_wu_liang_estienne",
+  "wedge_comparison_table": [
+    {
+      "herviou_Eq79_printed": "-0.0007178048558246657",
+      "infinite_wedge_per_Lw_ln_coeff": "0",
+      "psi": "pi/4",
+      "ratio_wu_over_herviou": "-6.38365208672",
+      "wu_EqE13_capped_W3_ln_coeff": "0.004582216465746052"
+    },
+    {
+      "herviou_Eq79_printed": "-0.0004724917426223988",
+      "infinite_wedge_per_Lw_ln_coeff": "0",
+      "psi": "pi/3",
+      "ratio_wu_over_herviou": "-7.07387367675",
+      "wu_EqE13_capped_W3_ln_coeff": "0.003342346900620509"
+    },
+    {
+      "herviou_Eq79_printed": "-0.0002138746303059236",
+      "infinite_wedge_per_Lw_ln_coeff": "0",
+      "psi": "pi/2",
+      "ratio_wu_over_herviou": "-12.0",
+      "wu_EqE13_capped_W3_ln_coeff": "0.002566495563671084"
+    },
+    {
+      "herviou_Eq79_printed": "-8.456607414768608e-5",
+      "infinite_wedge_per_Lw_ln_coeff": "0",
+      "psi": "2pi/3",
+      "ratio_wu_over_herviou": "-39.5234960864",
+      "wu_EqE13_capped_W3_ln_coeff": "0.003342346900620509"
+    }
+  ]
+}

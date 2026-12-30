@@ -1,0 +1,383 @@
+{
+  "audit_2510_25840_SM_C13": {
+    "D3_over_delta_exact": -0.067939556,
+    "SM_2510_C13_c13": 1.106838079,
+    "SM_2510_C13_implied_D3_over_delta": 2.213676157,
+    "cap_over_a2_exact": "-sqrt(3)*pi/16",
+    "cap_over_a2_num": "-0.34008738079391584698639",
+    "magnitude_ratio_C13_over_exact": 32.583023,
+    "sign_agrees": false,
+    "strip_over_a2_n1200": 0.31066869,
+    "strip_over_a2_n600": 0.3106691014,
+    "tot_over_a2": -0.0294186908
+  },
+  "c3_symmetric_trihedral_scan": [
+    {
+      "D3_over_delta": 0.66063177,
+      "D3_vertex": 0.691811975,
+      "delta_2pi3_minus_phi": 1.04719755,
+      "phi_deg": 60.0
+    },
+    {
+      "D3_over_delta": 0.42868912,
+      "D3_vertex": 0.336691649,
+      "delta_2pi3_minus_phi": 0.78539816,
+      "phi_deg": 75.0
+    },
+    {
+      "D3_over_delta": 0.23873257,
+      "D3_vertex": 0.125000082,
+      "delta_2pi3_minus_phi": 0.52359878,
+      "phi_deg": 90.0
+    },
+    {
+      "D3_over_delta": 0.12731771,
+      "D3_vertex": 0.044442266,
+      "delta_2pi3_minus_phi": 0.34906585,
+      "phi_deg": 100.0
+    },
+    {
+      "D3_over_delta": 0.07528306,
+      "D3_vertex": 0.019709059,
+      "delta_2pi3_minus_phi": 0.26179939,
+      "phi_deg": 105.0
+    },
+    {
+      "D3_over_delta": 0.02546255,
+      "D3_vertex": 0.004444054,
+      "delta_2pi3_minus_phi": 0.17453293,
+      "phi_deg": 110.0
+    },
+    {
+      "D3_over_delta": 0.00612941,
+      "D3_vertex": 0.000855827,
+      "delta_2pi3_minus_phi": 0.13962634,
+      "phi_deg": 112.0
+    },
+    {
+      "D3_over_delta": -0.00341396,
+      "D3_vertex": -0.000417094,
+      "delta_2pi3_minus_phi": 0.12217305,
+      "phi_deg": 113.0
+    },
+    {
+      "D3_over_delta": -0.01286411,
+      "D3_vertex": -0.001347126,
+      "delta_2pi3_minus_phi": 0.10471976,
+      "phi_deg": 114.0
+    },
+    {
+      "D3_over_delta": -0.02224754,
+      "D3_vertex": -0.001941464,
+      "delta_2pi3_minus_phi": 0.08726646,
+      "phi_deg": 115.0
+    },
+    {
+      "D3_over_delta": -0.04076365,
+      "D3_vertex": -0.00213438,
+      "delta_2pi3_minus_phi": 0.05235988,
+      "phi_deg": 117.0
+    },
+    {
+      "D3_over_delta": -0.05444206,
+      "D3_vertex": -0.00142529,
+      "delta_2pi3_minus_phi": 0.02617994,
+      "phi_deg": 118.5
+    },
+    {
+      "D3_over_delta": -0.0634048,
+      "D3_vertex": -0.000553311,
+      "delta_2pi3_minus_phi": 0.00872665,
+      "phi_deg": 119.5
+    }
+  ],
+  "elliptical_cone_table": [
+    {
+      "b_over_a": "1.0",
+      "equal_geom_mean_circle": "4.442882938158366247",
+      "oint_kg2_dt": "4.442882938158366247",
+      "ratio_ellipse_to_circle": "1.0"
+    },
+    {
+      "b_over_a": "1.5",
+      "equal_geom_mean_circle": "3.2446229407788895176",
+      "oint_kg2_dt": "3.9260390596539727563",
+      "ratio_ellipse_to_circle": "1.21001396196487"
+    },
+    {
+      "b_over_a": "2.0",
+      "equal_geom_mean_circle": "2.5650996603237281911",
+      "oint_kg2_dt": "4.3207206868858602929",
+      "ratio_ellipse_to_circle": "1.684426049294539"
+    },
+    {
+      "b_over_a": "3.0",
+      "equal_geom_mean_circle": "1.8137993642342178506",
+      "oint_kg2_dt": "5.7134505168604218544",
+      "ratio_ellipse_to_circle": "3.149990362507723"
+    },
+    {
+      "b_over_a": "5.0",
+      "equal_geom_mean_circle": "1.1471474419090952884",
+      "oint_kg2_dt": "8.9953185544247974865",
+      "ratio_ellipse_to_circle": "7.841466777326104"
+    }
+  ],
+  "ngonal_pyramid_to_cone_crossover": [
+    {
+      "alpha": "pi/6",
+      "c0_est_at_n32": 1.07984847,
+      "exact_cone_slope": -0.925275413,
+      "observed_slope_n16_to_n32": -0.9472747,
+      "rows": [
+        {
+          "D3_apex": 0.22595563,
+          "D3_minus_slope_ln_n": 1.24247456,
+          "ln_n": 1.0986122887,
+          "n": 3
+        },
+        {
+          "D3_apex": -0.04385036,
+          "D3_minus_slope_ln_n": 1.23885372,
+          "ln_n": 1.3862943611,
+          "n": 4
+        },
+        {
+          "D3_apex": -0.4823591,
+          "D3_minus_slope_ln_n": 1.17551188,
+          "ln_n": 1.7917594692,
+          "n": 6
+        },
+        {
+          "D3_apex": -0.78380413,
+          "D3_minus_slope_ln_n": 1.140252,
+          "ln_n": 2.0794415417,
+          "n": 8
+        },
+        {
+          "D3_apex": -1.19075048,
+          "D3_minus_slope_ln_n": 1.10847254,
+          "ln_n": 2.4849066498,
+          "n": 12
+        },
+        {
+          "D3_apex": -1.47031096,
+          "D3_minus_slope_ln_n": 1.09509722,
+          "ln_n": 2.7725887222,
+          "n": 16
+        },
+        {
+          "D3_apex": -1.85642145,
+          "D3_minus_slope_ln_n": 1.08415362,
+          "ln_n": 3.1780538303,
+          "n": 24
+        },
+        {
+          "D3_apex": -2.12691175,
+          "D3_minus_slope_ln_n": 1.07984847,
+          "ln_n": 3.4657359028,
+          "n": 32
+        }
+      ],
+      "slope_rel_err": 0.023776
+    },
+    {
+      "alpha": "pi/4",
+      "c0_est_at_n32": 0.52160019,
+      "exact_cone_slope": -0.436179012,
+      "observed_slope_n16_to_n32": -0.44420857,
+      "rows": [
+        {
+          "D3_apex": 0.03579511,
+          "D3_minus_slope_ln_n": 0.51498674,
+          "ln_n": 1.0986122887,
+          "n": 3
+        },
+        {
+          "D3_apex": -0.05419636,
+          "D3_minus_slope_ln_n": 0.55047615,
+          "ln_n": 1.3862943611,
+          "n": 4
+        },
+        {
+          "D3_apex": -0.23220354,
+          "D3_minus_slope_ln_n": 0.54932434,
+          "ln_n": 1.7917594692,
+          "n": 6
+        },
+        {
+          "D3_apex": -0.36559357,
+          "D3_minus_slope_ln_n": 0.54141519,
+          "ln_n": 2.0794415417,
+          "n": 8
+        },
+        {
+          "D3_apex": -0.55204198,
+          "D3_minus_slope_ln_n": 0.53182215,
+          "ln_n": 2.4849066498,
+          "n": 12
+        },
+        {
+          "D3_apex": -0.68217915,
+          "D3_minus_slope_ln_n": 0.52716587,
+          "ln_n": 2.7725887222,
+          "n": 16
+        },
+        {
+          "D3_apex": -0.86306424,
+          "D3_minus_slope_ln_n": 0.52313614,
+          "ln_n": 3.1780538303,
+          "n": 24
+        },
+        {
+          "D3_apex": -0.99008107,
+          "D3_minus_slope_ln_n": 0.52160019,
+          "ln_n": 3.4657359028,
+          "n": 32
+        }
+      ],
+      "slope_rel_err": 0.018409
+    },
+    {
+      "alpha": "pi/3",
+      "c0_est_at_n32": 0.21712037,
+      "exact_cone_slope": -0.178069336,
+      "observed_slope_n16_to_n32": -0.18067405,
+      "rows": [
+        {
+          "D3_apex": 2.918e-05,
+          "D3_minus_slope_ln_n": 0.19565834,
+          "ln_n": 1.0986122887,
+          "n": 3
+        },
+        {
+          "D3_apex": -0.0313305,
+          "D3_minus_slope_ln_n": 0.21552602,
+          "ln_n": 1.3862943611,
+          "n": 4
+        },
+        {
+          "D3_apex": -0.09660217,
+          "D3_minus_slope_ln_n": 0.22245525,
+          "ln_n": 1.7917594692,
+          "n": 6
+        },
+        {
+          "D3_apex": -0.14815928,
+          "D3_minus_slope_ln_n": 0.22212549,
+          "ln_n": 2.0794415417,
+          "n": 8
+        },
+        {
+          "D3_apex": -0.22228777,
+          "D3_minus_slope_ln_n": 0.22019791,
+          "ln_n": 2.4849066498,
+          "n": 12
+        },
+        {
+          "D3_apex": -0.27478721,
+          "D3_minus_slope_ln_n": 0.21892583,
+          "ln_n": 2.7725887222,
+          "n": 16
+        },
+        {
+          "D3_apex": -0.34825317,
+          "D3_minus_slope_ln_n": 0.21766077,
+          "ln_n": 3.1780538303,
+          "n": 24
+        },
+        {
+          "D3_apex": -0.40002092,
+          "D3_minus_slope_ln_n": 0.21712037,
+          "ln_n": 3.4657359028,
+          "n": 32
+        }
+      ],
+      "slope_rel_err": 0.014628
+    }
+  ],
+  "platonic_solids_and_sphere": [
+    {
+      "CJ0_D3_mott_var_coeff": 0.007102130621,
+      "D3_nocut_upper_bound": 2.767248353,
+      "D3_order192": 2.767240457,
+      "D3_order384": 2.767248353,
+      "D3_per_vertex": 0.691812088,
+      "conv_diff_192_384": 7.89620603658392e-06,
+      "n_vertices": 4,
+      "solid": "tetrahedron",
+      "source_note": "1/2 + 5*sqrt(3)*pi/12  [credited to #9781]",
+      "vertex_valence_k": 3
+    },
+    {
+      "CJ0_D3_mott_var_coeff": 0.002566466859,
+      "D3_nocut_upper_bound": 0.999988815,
+      "D3_order192": 0.999955144,
+      "D3_order384": 0.999988815,
+      "D3_per_vertex": 0.124998602,
+      "conv_diff_192_384": 3.3671030986059947e-05,
+      "n_vertices": 8,
+      "solid": "cube",
+      "source_note": "1  [credited to Wu et al., arXiv:2605.13971]",
+      "vertex_valence_k": 3
+    },
+    {
+      "CJ0_D3_mott_var_coeff": -0.000841283332,
+      "D3_nocut_upper_bound": 0.999999888,
+      "D3_order192": -0.32781233,
+      "D3_order384": -0.327794579,
+      "D3_per_vertex": -0.05463243,
+      "conv_diff_192_384": 1.7751659265263786e-05,
+      "n_vertices": 6,
+      "solid": "octahedron",
+      "source_note": "general k=4 convex vertex formula (NEW)",
+      "vertex_valence_k": 4
+    },
+    {
+      "CJ0_D3_mott_var_coeff": 0.000485210813,
+      "D3_nocut_upper_bound": 0.189055777,
+      "D3_order192": 0.189063851,
+      "D3_order384": 0.189055777,
+      "D3_per_vertex": 0.009452789,
+      "conv_diff_192_384": 8.074027897764235e-06,
+      "n_vertices": 20,
+      "solid": "dodecahedron",
+      "source_note": "general k=3 vertex formula (NEW)",
+      "vertex_valence_k": 3
+    },
+    {
+      "CJ0_D3_mott_var_coeff": -0.003140554631,
+      "D3_nocut_upper_bound": 0.69916781,
+      "D3_order192": -1.223671999,
+      "D3_order384": -1.223674288,
+      "D3_per_vertex": -0.101972857,
+      "conv_diff_192_384": 2.288932695604373e-06,
+      "n_vertices": 12,
+      "solid": "icosahedron",
+      "source_note": "general k=5 convex vertex formula (NEW)",
+      "vertex_valence_k": 5
+    },
+    {
+      "CJ0_D3_mott_var_coeff": -0.00844343197,
+      "D3_nocut_upper_bound": null,
+      "D3_order192": -3.289868134,
+      "D3_order384": -3.289868134,
+      "D3_per_vertex": null,
+      "conv_diff_192_384": 0.0,
+      "n_vertices": null,
+      "solid": "sphere_smooth_limit",
+      "source_note": "-pi^2/3  [credited to Herviou et al. / Liang et al.]",
+      "vertex_valence_k": null
+    }
+  ],
+  "prior_art_credit": "Tetrahedron D_3 = 1/2 + 5 sqrt(3) pi/12 credited to #9781 (Qingyun Qian); cube D_3 = 1 credited to Wu et al. (arXiv:2605.13971).",
+  "right_simplex_exact": {
+    "diff_from_9781": "1.0963159e-5",
+    "prior_9781_numerical_order384": "3.95943275",
+    "symbolic": "1/2 + sqrt(3)*pi/6 + 13*pi/16",
+    "value_50dps": "3.9594437131588159315479368777356739595522332610386"
+  },
+  "rounded_fillet_formula": "Var Q_fillet \u2283 -(C_J * pi / 32) * (pi - beta) * (L_e / R_e) * ln(R_e / a)  [zero ln(L_e) per unit length]",
+  "rounded_tip_formula": "Var Q_tip \u2283 -(C_J * pi^2 * cos^2(alpha) / (32 * sin(alpha))) * [ln^2(L/R_c) + 2*ln(L/R_c)*ln(R_c/a)] - (C_J * pi^2 / 6)*(1 - sin(alpha))*ln(R_c/a)",
+  "theorem": "T4_general_kvalent_polyhedra_platonic_and_cone_crossover"
+}

@@ -1,0 +1,169 @@
+{
+  "audit_note_0811_lindhard": "0811.2218v2 text prints 2 - |omega_n|/(v_F q) (2D-like slope -1); exact 3D spherical Lindhard is 1 - x arctan(1/x) = 1 - (pi/2) x + x^2 + ... (spin-summed: 2 - pi x + ...).",
+  "audit_note_2510_B3": "SM Eq. (B3) prints Omega_d = Gamma((d+1)/2)/(2 pi^((d+1)/2)), inverted relative to true Omega_d = 2 pi^((d+1)/2)/Gamma((d+1)/2) = 2 pi^2 at d=3.",
+  "c2_ON_values": {
+    "O(1)": {
+      "exact": "1/36",
+      "value": "[0.0277777777777777777777777777778 +/- 2.23e-32]"
+    },
+    "O(10)": {
+      "exact": "1/36",
+      "value": "[0.0277777777777777777777777777778 +/- 2.23e-32]"
+    },
+    "O(100)": {
+      "exact": "17/2592",
+      "value": "[0.00655864197530864197530864197531 +/- 1.36e-33]"
+    },
+    "O(2)": {
+      "exact": "3/100",
+      "value": "[0.0300000000000000000000000000000 +/- 3e-36]"
+    },
+    "O(3)": {
+      "exact": "15/484",
+      "value": "[0.0309917355371900826446280991736 +/- 4.63e-32]"
+    },
+    "O(4)": {
+      "exact": "1/32",
+      "value": "0.0312500000000000000000000000000"
+    }
+  },
+  "cone_universal_ln_ell_O2": [
+    {
+      "alpha": "pi/6",
+      "leading_ell2_coeff": "-0.00118735762080864575910796",
+      "ratio_lnell_to_ell2": "3/100",
+      "universal_ln_ell_coeff": "-0.0000356207286242593727732389"
+    },
+    {
+      "alpha": "pi/4",
+      "leading_ell2_coeff": "-0.000559725750244879162954975",
+      "ratio_lnell_to_ell2": "3/100",
+      "universal_ln_ell_coeff": "-0.0000167917725073463748886492"
+    },
+    {
+      "alpha": "pi/3",
+      "leading_ell2_coeff": "-0.000228507080666075074379432",
+      "ratio_lnell_to_ell2": "3/100",
+      "universal_ln_ell_coeff": "-0.00000685521241998225223138295"
+    }
+  ],
+  "lindhard_3D_large_x": "1/(3*x^2) - 1/(5*x^4) + O(x^-6)",
+  "lindhard_3D_small_x": "1 - (pi/2)*x + x^2 - x^4/3 + O(x^6)",
+  "lindhard_bubble_table": [
+    {
+      "I_bub_3D": "0.0909090909090909090909091",
+      "eta_vF_over_c": "0.1",
+      "pi_2D_at_x_1_over_eta": "0.00496280979001086433472625",
+      "pi_3D_at_x_1_over_eta": "0.0033134750883797262155388"
+    },
+    {
+      "I_bub_3D": "0.230769230769230769230769",
+      "eta_vF_over_c": "0.3",
+      "pi_2D_at_x_1_over_eta": "0.0421737147788486073616739",
+      "pi_3D_at_x_1_over_eta": "0.0284773517404430266813179"
+    },
+    {
+      "I_bub_3D": "0.333333333333333333333333",
+      "eta_vF_over_c": "0.5",
+      "pi_2D_at_x_1_over_eta": "0.105572809000084121436331",
+      "pi_3D_at_x_1_over_eta": "0.0727047819983877675714875"
+    },
+    {
+      "I_bub_3D": "0.5",
+      "eta_vF_over_c": "1.0",
+      "pi_2D_at_x_1_over_eta": "0.292893218813452475599156",
+      "pi_3D_at_x_1_over_eta": "0.214601836602551690384339"
+    },
+    {
+      "I_bub_3D": "0.666666666666666666666667",
+      "eta_vF_over_c": "2.0",
+      "pi_2D_at_x_1_over_eta": "0.552786404500042060718165",
+      "pi_3D_at_x_1_over_eta": "0.446425641102954748491467"
+    },
+    {
+      "I_bub_3D": "0.833333333333333333333333",
+      "eta_vF_over_c": "5.0",
+      "pi_2D_at_x_1_over_eta": "0.803883864861815968075838",
+      "pi_3D_at_x_1_over_eta": "0.725319846610996827827746"
+    },
+    {
+      "I_bub_3D": "0.909090909090909090909091",
+      "eta_vF_over_c": "10.0",
+      "pi_2D_at_x_1_over_eta": "0.900496280979001086433473",
+      "pi_3D_at_x_1_over_eta": "0.852887232569626540814712"
+    }
+  ],
+  "prior_art_credit": "arXiv:2510.25840v2 SM Appendix B Eqs. (B1)-(B13); arXiv:0811.2218v2 Eq. (1)",
+  "rg_verification_table": [
+    {
+      "T_ln_muL": 20,
+      "U_3loop_at_T": "0.01453501820939137",
+      "cone_2loop_err": "0.0",
+      "cone_2loop_ln_term": "0.069077552789821370521",
+      "cone_3loop_extracted_c2": "0.02894923664978998",
+      "cone_3loop_rel_err": "0.0350254",
+      "corner_2loop_err": "0.0"
+    },
+    {
+      "T_ln_muL": 50,
+      "U_3loop_at_T": "0.005988347787753045",
+      "cone_2loop_err": "0.0",
+      "cone_2loop_ln_term": "0.096566274746046022476",
+      "cone_3loop_extracted_c2": "0.03005798527894179",
+      "cone_3loop_rel_err": "0.00193284",
+      "corner_2loop_err": "0.0"
+    },
+    {
+      "T_ln_muL": 100,
+      "U_3loop_at_T": "0.003009604261686347",
+      "cone_2loop_err": "0.0",
+      "cone_2loop_ln_term": "0.11736069016284438176",
+      "cone_3loop_extracted_c2": "0.03021765809692551",
+      "cone_3loop_rel_err": "0.00725527",
+      "corner_2loop_err": "0.0"
+    },
+    {
+      "T_ln_muL": 300,
+      "U_3loop_at_T": "0.001003279581626147",
+      "cone_2loop_err": "0.0",
+      "cone_2loop_ln_term": "0.1503190588228876725",
+      "cone_3loop_extracted_c2": "0.03017212085119935",
+      "cone_3loop_rel_err": "0.00573736",
+      "corner_2loop_err": "0.0"
+    },
+    {
+      "T_ln_muL": 1000,
+      "U_3loop_at_T": "0.0003005123215807406",
+      "cone_2loop_err": "0.0",
+      "cone_2loop_ln_term": "0.18643824295266575228",
+      "cone_3loop_extracted_c2": "0.03008416959279586",
+      "cone_3loop_rel_err": "0.00280565",
+      "corner_2loop_err": "0.0"
+    }
+  ],
+  "theorem": "T2_upper_critical_RG_and_spinon_rotor",
+  "three_loop_cone_O1_rem": "-(log(t0) + 1)/t0",
+  "three_loop_cone_T_coeff": "(2*log(t0) + 1)/(4*t0^2)",
+  "transverse_gauge_landau_checks": [
+    {
+      "J_k": "0.21991249474755477029",
+      "k": "1e-1",
+      "ratio_to_3k_ln_invk_over_pi": "1.000144692493106"
+    },
+    {
+      "J_k": "0.043976139115862934742",
+      "k": "1e-2",
+      "ratio_to_3k_ln_invk_over_pi": "1.000000072382377"
+    },
+    {
+      "J_k": "0.0065964203902331595539",
+      "k": "1e-3",
+      "ratio_to_3k_ln_invk_over_pi": "1.000000000048255"
+    },
+    {
+      "J_k": "0.00087952271865534512004",
+      "k": "1e-4",
+      "ratio_to_3k_ln_invk_over_pi": "1.000000000000036"
+    }
+  ]
+}
